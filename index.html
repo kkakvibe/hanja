@@ -586,6 +586,76 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 .homever{grid-column:1/-1;text-align:center;color:var(--muted);font-size:.78rem;font-weight:600;letter-spacing:.02em;line-height:1.2;margin-top:-4px}
 @media (orientation:landscape) and (min-width:880px) and (max-height:770px){.home{gap:9px}.menu{gap:8px}.homever{margin-top:-3px}}
 
+/* ---------- 처음 화면 칸 9개 (낱말 카드·한자 사전 추가): 가로 화면에서 한 화면에 들어오게 칸을 낮게 ---------- */
+@media (orientation:landscape) and (min-width:880px){
+  .menu.m9{gap:9px}
+  .menu.m9 .tile{min-height:0;padding:5px 14px;gap:14px}
+  .menu.m9 .tile .ic{width:54px;height:54px}.menu.m9 .tile .ic .hj{font-size:40px}.menu.m9 .tile .ic .fstamp{width:46px;height:46px}.menu.m9 .tile .ic .gear{width:32px;height:32px}
+  .menu.m9 .tile .tt{font-size:1.18rem}.menu.m9 .tile .ds{font-size:.86rem;margin-top:0}.menu.m9 .tile .st{margin-top:3px}
+}
+
+/* ---------- 낱말 카드 ---------- */
+.wgrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+.wtile .hj{font-size:40px;letter-spacing:.02em}
+.wtile.known::after{border-radius:22px}
+.face .wrow{display:flex;gap:10px;justify-content:center}
+.face.front .wrow .wbox{width:min(calc(80vw / var(--n)),calc(560px / var(--n)),230px)}
+.face.front .wrow .wbox>.hj{font-size:min(calc(58vw / var(--n)),calc(400px / var(--n)),166px)}
+.wback .wbox.sm{width:96px}.wback .wbox.sm>.hj{font-size:70px}
+.w-mean{font-size:1.3rem;font-weight:800;color:var(--ink)}
+.w-ex{font-size:1.15rem}
+.w-ex mark{background:#FFE7A8;color:inherit;padding:0 4px;border-radius:6px}
+.w-parts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.w-parts>span{background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:700}
+.w-parts .hj{font-size:1.4em;margin-right:6px}
+
+/* ---------- 한자 사전 ---------- */
+.dtabs{grid-template-columns:repeat(2,1fr);max-width:620px;margin:0 auto 16px}
+.dic{display:grid;gap:16px;max-width:1100px;margin:0 auto;align-items:start}
+/* 후보 칸 폭을 정해 둠: 후보가 나타날 때 쓰기 칸이 옆으로 움직이면 쓰던 획이 어긋남 */
+@media (orientation:landscape) and (min-width:880px){.dic:not(.txt){grid-template-columns:auto 380px;justify-content:center}}
+.dpad,.dres,.dsrch{background:#fff;border:2px solid var(--line);border-radius:var(--r-lg);padding:16px}
+.dpad{display:grid;gap:12px;justify-items:center}
+.dbox{width:min(80vw,520px)}
+@media (orientation:landscape) and (min-width:880px){.dbox{width:min(calc(100vh - 350px),480px)}}
+.dbox canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:none;cursor:crosshair}
+.dacts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.dhint,.dempty{color:var(--muted);font-weight:700;margin:0;text-align:center}
+.dres h3{margin:0 0 10px;font-size:1.05rem;color:var(--muted)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
+.dgrid button{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:2px solid var(--line);border-radius:var(--r-md);padding:8px 4px 6px}
+.dgrid button .hj{font-size:52px;line-height:1.15}
+.dgrid button small{font-size:.8rem;color:var(--muted);font-weight:700;white-space:nowrap}
+.dgrid button.best{border-color:var(--blue);background:var(--blue-soft)}
+.dsrch input{width:100%;font-size:1.3rem;font-weight:700;border:2px solid var(--guide);border-radius:14px;padding:12px 16px;background:#fff;color:var(--ink)}
+.dcard .dface{background:#fff;border-radius:28px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.dbig{width:min(52vw,240px)}.dbig>.hj{font-size:min(38vw,176px)}
+.dbig svg{position:relative;z-index:1;display:block}
+
+/* ---------- 공부 시간 정하기 ---------- */
+.tlbody{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px;align-items:center;margin-top:6px}
+.tlbody.off{opacity:.45}
+.tldial{width:280px;height:280px;touch-action:none;cursor:grab;border-radius:46px}
+.tlinfo{display:grid;gap:10px}
+.tlinfo .note{margin:0}
+.tlbig{font-size:2rem;font-weight:900}
+.tlbig b{color:#E0362C}
+.tlchips{display:flex;gap:8px;flex-wrap:wrap}
+.tlchips button{min-height:46px;padding:4px 16px;border-radius:999px;background:var(--blue-soft);color:var(--blue-d);font-weight:800}
+.tlchips button.on{background:var(--ink);color:#fff}
+.tlmode{grid-column:1/-1}
+.seg-sm.seg2{grid-template-columns:repeat(2,auto)}
+@media (max-width:620px){.tlbody{grid-template-columns:1fr;justify-items:center}}
+.tlmini{flex:none;display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:4px 12px 4px 6px;font-weight:800;font-size:.9rem;white-space:nowrap}
+.tlmini svg{flex:none}
+.tlup .tlface{display:flex;justify-content:center;margin-bottom:6px}
+@media (orientation:portrait){
+  .menu.m9 .tile{padding-top:8px;padding-bottom:8px;min-height:0}
+  .menu.m9 .tile .ic{width:62px;height:62px}.menu.m9 .tile .ic .hj{font-size:46px}.menu.m9 .tile .ic .fstamp{width:52px;height:52px}
+}
+/* '이어서 풀기' 막대가 있을 때는 칸의 한 줄 설명을 숨겨 한 화면에 들어오게 */
+.home.has-cur .menu.m9 .tile:not(.hero) .ds{display:none}
+
 </style>
 </head>
 <body>
@@ -605,7 +675,7 @@ const HWDATA = {"一":{"strokes":["M 518 382 Q 572 385 623 389 Q 758 399 900 383
 </script>
 <script>
 "use strict";
-const APP_VERSION = 'v26.12.04.18.21';
+const APP_VERSION = 'v26.12.07.13.05';
 /* ===== 대한검정회 6급 선정한자 70자 (8급 30 + 7급 신출 20 + 6급 신출 20) =====
    [한자, 훈, 음, 등급, 총획, 분류]  — 훈음은 대한검정회 「신출한자 표제훈음」 기준 */
 const CHARS = [
@@ -3497,6 +3567,77 @@ function friendStamp(fid, k, cls = '', n = null, gold = false) {
       ${artG(f.id, null, 0, 2.6)}
     </g>${label}</svg>`;
 }
+/* ===== 손으로 써서 한자 찾기 =====
+   아이가 쓴 획을 획순 자료(HWDATA)의 획 가운뎃줄과 비교해 비슷한 한자를 고릅니다.
+   글자 크기·위치는 맞춰서 비교하고, 획 순서나 방향이 조금 달라도 찾을 수 있게 짝을 지어 봅니다. */
+const HWFIND = (() => {
+  const N = 12;   // 한 획을 같은 간격의 점 N개로 바꿔서 비교
+  function resample(pts) {
+    if (pts.length === 1) return Array(N).fill(pts[0]);
+    const d = [0];
+    for (let i = 1; i < pts.length; i++) d.push(d[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    const L = d[d.length - 1], out = [];
+    let j = 0;
+    for (let k = 0; k < N; k++) {
+      const t = L * k / (N - 1);
+      while (j < d.length - 2 && d[j + 1] < t) j++;
+      const seg = d[j + 1] - d[j] || 1, f = Math.min(1, Math.max(0, (t - d[j]) / seg));
+      out.push([pts[j][0] + (pts[j + 1][0] - pts[j][0]) * f, pts[j][1] + (pts[j + 1][1] - pts[j][1]) * f]);
+    }
+    return out;
+  }
+  // 글자 전체를 가운데로 옮기고 긴 쪽이 1이 되게 크기를 맞춤 (가로세로 비율은 그대로)
+  function norm(strokes) {
+    const all = [].concat(...strokes);
+    const xs = all.map(p => p[0]), ys = all.map(p => p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const s = Math.max(x1 - x0, y1 - y0) || 1, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    // 한 획 = [x0,y0,x1,y1,…] 숫자 줄 하나 (빠르게 계산하려고)
+    return strokes.map(st => Float64Array.from([].concat(...resample(st).map(([x, y]) => [(x - cx) / s, (y - cy) / s]))));
+  }
+  // 한 획 쓸 때마다 한자 900여 자와 비교하므로 계산을 가볍게 (Math.hypot 대신 직접 계산)
+  const FULL = [...Array(N).keys()], QUICK = [0, 4, 7, 11];   // QUICK: 대강 비교할 때 쓰는 점(처음·가운데·끝)
+  const MISS = 0.45, REV = 0.12, ORDER = 0.12;
+  // 획끼리 가장 닮은 짝부터 차례로 묶고, 짝이 없는 획은 벌점
+  // 짝 후보를 '비용·번호'를 합친 숫자 하나로 만들어 한꺼번에 정렬 (획은 64개를 넘지 않음)
+  function score(a, b, ix) {
+    const na = a.length, nb = b.length, k = ix.length, key = new Float64Array(na * nb);
+    for (let i = 0; i < na; i++) for (let j = 0; j < nb; j++) {
+      const p = a[i], q = b[j]; let f = 0, r = 0;
+      for (const t of ix) {
+        const u = 2 * t, v = 2 * (N - 1 - t), px = p[u], py = p[u + 1];
+        let dx = px - q[u], dy = py - q[u + 1]; f += Math.sqrt(dx * dx + dy * dy);
+        dx = px - q[v]; dy = py - q[v + 1]; r += Math.sqrt(dx * dx + dy * dy);
+      }
+      const c = Math.min(f, r + REV * k) / k + ORDER * Math.abs(i / na - j / nb);
+      key[i * nb + j] = Math.round(c * 1e5) * 4096 + i * 64 + j;
+    }
+    key.sort();
+    const ua = new Uint8Array(64), ub = new Uint8Array(64), m = Math.min(na, nb); let s = 0, got = 0;
+    for (let q = 0; q < key.length && got < m; q++) {
+      const v = key[q], ij = v % 4096, i = ij >> 6, j = ij & 63;
+      if (ua[i] || ub[j]) continue;
+      ua[i] = ub[j] = 1; s += Math.floor(v / 4096) / 1e5; got++;
+    }
+    return (s + MISS * Math.abs(na - nb)) / Math.max(na, nb);
+  }
+  let T = null;   // 처음 찾을 때 한 번만 모든 한자의 획을 준비
+  function templates() {
+    if (!T) T = Object.keys(HWDATA).map(c => [c, norm(HWDATA[c].medians.map(m => m.map(([x, y]) => [x, 900 - y])))]);
+    return T;
+  }
+  /* strokes: 화면에 쓴 획들 [[[x,y],…],…] (y는 아래로 커짐). 비슷한 한자를 점수 순서로 n개 */
+  function find(strokes, n = 8, ok = () => true) {
+    const st = strokes.filter(s => s.length);
+    if (!st.length) return [];
+    const a = norm(st);
+    const best = (list, ix, m) => list.map(([c, t]) => [c, t, score(a, t, ix)]).sort((x, y) => x[2] - y[2]).slice(0, m);
+    // 대강 비교해서 60자로 줄인 다음, 그 안에서 자세히 비교 (태블릿에서도 빠르게)
+    const near = best(templates().filter(([c, t]) => ok(c) && Math.abs(t.length - a.length) <= 3), QUICK, 60);
+    return best(near, FULL, n).map(x => x[0]);
+  }
+  return { find };
+})();
 /* ===== 화면 ===== */
 const DATA = { CHARS, ALT_READ, LOOKALIKE, WORDS, ANTONYM_CHARS, ANTONYM_WORDS, SHAPES, SHAPE_EXTRA_CONFLICT, NATIVE, IDIOMS, MANNERS, EXAMS,
   HI_CHARS, NO_TRACE, ST_OK, WORDS_HI, LOOK_GROUPS, ANT_CHARS_HI, SYN_CHARS, SYN_WORDS, ANT_WORDS_HI, IDIOMS_HI, DESC_HI, NATIVE_HI, ALT_EUM };
@@ -3516,8 +3657,8 @@ const pkey = id => id === 'main' ? KEY : KEY + '-' + id;
 const DEFAULT_NAME = '지완';
 const nameOf = (name, id) => name || (id === 'main' ? DEFAULT_NAME : '친구');
 function defaults() {
-  return { name: '', avatar: 'dog', stars: 0, stamps: [], best: {}, hist: [], wrong: {}, known: {}, cs: {}, ts: {},
-    set: { timer: true, sound: true, speak: false, rate: 40, auto: true, randCards: 10, randTrace: 5 }, cur: null, doneIds: [], traced: {}, bank: 0, bankV: 1, level: '6' };
+  return { name: '', avatar: 'dog', stars: 0, stamps: [], best: {}, hist: [], wrong: {}, known: {}, kw: {}, cs: {}, ts: {},
+    set: { timer: true, sound: true, speak: false, rate: 40, auto: true, randCards: 10, randTrace: 5, tlOn: false, tlMin: 30, tlMode: 'rest' }, cur: null, doneIds: [], traced: {}, bank: 0, bankV: 1, level: '6' };
 }
 /* 저장: 브라우저 저장소에 못 쓰면 임시 저장(memStore)에 두고, 읽을 때도 임시 저장을 먼저 봄.
    그래야 화면과 기록이 어긋나지 않음. 못 쓴 적이 있으면 어른에게 알림 */
@@ -3735,7 +3876,7 @@ document.addEventListener('pointerdown', () => { usingKeys = false; }, true);
 function focusQuiet(el) { if (el) try { el.focus({ preventScroll: true, focusVisible: usingKeys }); } catch (e) {} }
 /* 팝업이 열리면 키보드 초점을 팝업 안(물러서는 버튼 먼저)으로 옮기고, 닫히면 원래 버튼으로 돌려 줌 */
 // 연 버튼을 다시 찾는 표시 (목록을 다시 그리면 같은 버튼이 새로 만들어지므로)
-const selOf = el => { if (!el || !el.dataset) return null; for (const k of ['card', 'trace', 'weak', 'act', 'go']) if (el.dataset[k] != null) return `[data-${k}="${el.dataset[k]}"]`; return null; };
+const selOf = el => { if (!el || !el.dataset) return null; for (const k of ['card', 'word', 'dch', 'trace', 'weak', 'act', 'go']) if (el.dataset[k] != null) return `[data-${k}="${el.dataset[k]}"]`; return null; };
 let ovBackSel = null;
 const ovWatch = new MutationObserver(() => {
   const on = ov.classList.contains('on');
@@ -3760,7 +3901,7 @@ function closeOv() {
 function go(v, arg) {
   hush(); stopTimer(); closeOv(); view = v;
   if (writer) { try { writer.cancelQuiz(); } catch (e) {} writer = null; }
-  ({ home, examList, practiceList, cards, wrongNote, stamps, parent, trace, who })[v](arg);
+  ({ home, examList, practiceList, cards, words, dict, wrongNote, stamps, parent, trace, who })[v](arg);
   window.scrollTo(0, 0);
 }
 const head = (title, sub) => `<div class="pagehead"><button class="backbtn" data-go="home">처음으로</button><div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div></div>`;
@@ -3778,11 +3919,11 @@ function home() {
   <header class="top hometop">
     <div class="hello"><button class="me" data-act="who" aria-label="사람 바꾸기">${avatarSVG(S.avatar, '', S.bg)}</button><span><b>${esc(nm)}</b>, 한자랑 놀자!</span></div>
     <div class="toprow"><button class="stargauge" data-go="stamps" aria-label="다음 도장까지 별 ${toNext()}개"><span>⭐ 다음 도장까지 별 <b>${toNext()}</b>개</span><span class="bar"><i style="width:${(S.bank || 0) / starRate() * 100}%"></i></span><small>${S.bank || 0} / ${starRate()}</small></button>
-      <button class="orientbtn" data-act="orientPick" aria-label="화면 방향 · 지금은 ${ORIENT_NAME[orientOf()]}">${ROT_SVG}<small>${ORIENT_SHORT[orientOf()]}</small></button>
+      ${S.set.tlOn ? `<div class="tlmini" id="tlMini" role="timer" aria-label="남은 공부 시간">${tlMiniHTML()}</div>` : ''}<button class="orientbtn" data-act="orientPick" aria-label="화면 방향 · 지금은 ${ORIENT_NAME[orientOf()]}">${ROT_SVG}<small>${ORIENT_SHORT[orientOf()]}</small></button>
       <div class="lvpill" aria-label="공부하는 급수 ${E.LV.name}"><b>${E.LV.name}</b><small>공부 중</small></div></div>
   </header>
   ${cur ? `<div class="resume"><span>${esc(cur.title)} · ${cur.ans.filter(a => a != null).length}문제 풀었어요</span><span class="btns"><button class="btn sm primary" data-act="resume">이어서 풀기</button><button class="btn sm" data-act="dropcur">그만두기</button></span></div>` : ''}
-  <main class="home">
+  <main class="home${cur ? ' has-cur' : ''}">
     <section class="today">
       <div class="today-label">오늘의 한자</div>
       <button class="wbox xl todaybtn" data-act="todayCard" aria-label="${esc(th.hm)} 카드 보기"><span class="hj">${tc}</span></button>
@@ -3790,7 +3931,7 @@ function home() {
       <div class="today-ex">${ex.map(w => `<span class="hj">${w.w}</span> ${w.r}`).join(' · ') || `${E.lvName(tc)} 한자 · 총 ${th.st}획`}</div>
       <div class="today-acts">${canSpeak ? `<button class="pill" data-act="sayToday">🔊 들어 보기</button>` : ''}<button class="pill soft" data-act="todayNext" aria-label="다른 한자 보기">↻ 다른 한자</button></div>
     </section>
-    <nav class="menu">
+    <nav class="menu m9">
       ${homeTiles(bestAll, known, wrongN).map(t => `<button class="tile ${t.hero ? 'hero' : ''}" ${t.act ? `data-act="${t.act}"` : `data-go="${t.go}"`}>
         <span class="ic" aria-hidden="true">${t.icon}</span>
         <span class="tx"><span class="tt">${t.title}</span><span class="ds">${t.desc}</span><span class="st">${t.status}</span></span>
@@ -3860,7 +4001,9 @@ function homeTiles(best, known, wrongN) {
   return [
     { go: 'examList', hero: true, icon: hj('百'), title: '실전 모의고사', desc: `${E.LV.name} · 시험처럼 50문제를 40분 동안`, status: best ? `최고 ${best}점` : '첫 도전을 기다려요' },
     { go: 'cards', icon: hj('目'), title: '한자 카드', desc: '뜻과 음 외우기', status: `${known} / ${E.ALL.length}자 외움` },
+    { go: 'words', icon: hj('文'), title: '낱말 카드', desc: '한자 낱말 읽고 뜻 알기', status: `${E.WL.filter(w => (S.kw || {})[w.w]).length} / ${E.WL.length}개 외움` },
     { go: 'trace', icon: hj('手'), title: '따라 쓰기', desc: '한 획씩 바르게 쓰기', status: `${traced} / ${tl.length}자 써 봄` },
+    { go: 'dict', icon: hj('字'), title: '한자 사전', desc: '써서 찾기 · 음과 뜻으로 찾기', status: '모르는 한자 찾기' },
     { go: 'practiceList', icon: hj('上'), title: '유형별 연습', desc: '한 가지씩 10문제', status: '6가지 유형' },
     { go: 'wrongNote', icon: hj('心'), title: '오답 노트', desc: '틀린 문제 다시 풀기', status: wrongN ? `${wrongN}문제 남음` : '다시 풀 문제 없음' },
     { go: 'stamps', icon: friendStamp(lastStamp, 'good', '', null, !!(lastSt && lastSt.g)), title: '도장판', desc: '별 모아 친구 도장', status: `도장 ${S.stamps.length}개` },
@@ -4202,8 +4345,8 @@ function finishPractice() {
 }
 
 /* 급수 고르기: 한 줄에 같은 폭으로 (큰 글씨 이름 + 작은 글씨 글자 수) */
-function levelSeg(items, cur, attr) {
-  return `<div class="seg5" role="tablist" style="grid-template-columns:repeat(${items.length},minmax(0,1fr))">${items.map(([k, name, n]) => `<button role="tab" aria-selected="${cur === k}" class="${cur === k ? 'on' : ''}" data-${attr}="${k}"><b>${name}</b><small>${n}자</small></button>`).join('')}</div>`;
+function levelSeg(items, cur, attr, unit = '자') {
+  return `<div class="seg5" role="tablist" style="grid-template-columns:repeat(${items.length},minmax(0,1fr))">${items.map(([k, name, n]) => `<button role="tab" aria-selected="${cur === k}" class="${cur === k ? 'on' : ''}" data-${attr}="${k}"><b>${name}</b><small>${n}${unit}</small></button>`).join('')}</div>`;
 }
 
 /* ---------- 한자 카드 ---------- */
@@ -4267,23 +4410,59 @@ function cards() {
      ${list.length ? `<div class="cgrid">${list.map((c, i) => `<button class="ctile ${S.known[c] ? 'known' : ''}" data-card="${i}" aria-label="${H[c].hm}"><span class="hj">${c}</span><small>${H[c].hm}</small></button>`).join('')}</div>`
        : `<div class="empty"><p>모든 한자를 다 외웠어요! 정말 대단해요.</p><button class="btn primary" data-tab="all">전체 카드 보기</button></div>`}`;
 }
+/* ---------- 낱말 카드 ---------- */
+// 낱말 고르는 칸: 낱말의 급수 = 들어 있는 한자 가운데 가장 높은 급수
+let wordTab = 'all', wordLv = null;
+function wordFilter(t) {
+  const L = E.WL;
+  if (t === 'unk') return L.filter(w => !(S.kw || {})[w.w]).map(w => w.w);
+  if (t === 'n') return L.filter(w => w.li === E.L).map(w => w.w);
+  if (t === 'p') return L.filter(w => w.li === E.L - 1).map(w => w.w);
+  return L.map(w => w.w);
+}
+function words() {
+  view = 'words';
+  if (wordLv !== S.level) { wordLv = S.level; wordTab = E.L ? 'n' : 'all'; }
+  const base = E.L ? [['n', `${E.LV.name} 신출`], ['p', `${LEVELS[E.L - 1].name} 신출`], ['all', '전체']] : [['all', '전체']];
+  const tabs = [...base, ['unk', '아직 몰라요']].map(([k, nm]) => [k, nm, wordFilter(k).length]);
+  const list = wordFilter(wordTab), kw = S.kw || {};
+  app.innerHTML = head('낱말 카드', '카드를 누르면 크게 보고, 뒤집어서 읽기와 뜻을 확인해요') +
+    `${levelSeg(tabs, wordTab, 'wtab', '개')}
+     ${list.length ? `<div class="cgrid wgrid">${list.map((w, i) => `<button class="ctile wtile ${kw[w] ? 'known' : ''}" data-word="${i}" aria-label="${esc(E.W[w].r)}"><span class="hj">${w}</span><small>${esc(E.W[w].r)}</small></button>`).join('')}</div>`
+       : `<div class="empty"><p>모든 낱말을 다 외웠어요! 정말 대단해요.</p><button class="btn primary" data-wtab="all">전체 카드 보기</button></div>`}`;
+}
 function openCard(i, list, back) { cardList = list || cardFilter(cardTab); cardIdx = i; cardFlip = false; cardBack = back || (list ? 'wrongNote' : 'cards'); if (cardBack !== 'rand') randCard = null; drawCard(); ov.classList.add('on', 'cards'); }
 /* 카드를 닫으면 연 곳으로 돌아감 (목록은 보던 자리 그대로) */
 function cardsBack() {
   const sel = ovBackSel; closeOv();
-  if (cardBack === 'home') go('home'); else if (cardBack === 'wrongNote') wrongNote(); else cards();
+  if (cardBack === 'home') go('home'); else if (cardBack === 'wrongNote') wrongNote(); else if (cardBack === 'words') words(); else cards();
   ovBackSel = sel; refocusBack();
 }
 let cardBack = 'cards';
+const isWordCard = () => cardBack === 'words';
+const cardSay = () => { const c = cardList[cardIdx]; return isWordCard() ? E.W[c].r : H[c].hm.replace('(뫼)', ''); };
+function cardFaces(c) {
+  if (!isWordCard()) {
+    const o = H[c], ex = E.examples(c, 3);
+    return `<div class="face front"><div class="wbox big"><span class="hj">${c}</span></div><div class="hint">눌러서 뜻과 음 보기</div></div>
+      <div class="face back"><div class="wbox sm"><span class="hj">${c}</span></div><div class="b-hm">${esc(o.hm)}</div><div class="b-meta">${E.lvName(c)} 한자 · 총 ${o.st}획</div>
+        ${ex.length ? `<div class="b-ex">${ex.map(w => `<div><span class="hj">${w.w}</span>${w.r} — ${esc(w.m)}</div>`).join('')}</div>` : ''}</div>`;
+  }
+  const o = E.W[c], cs = [...c];
+  return `<div class="face front"><div class="wrow" style="--n:${cs.length}">${cs.map(x => `<div class="wbox"><span class="hj">${x}</span></div>`).join('')}</div><div class="hint">눌러서 읽기와 뜻 보기</div></div>
+    <div class="face back wback"><div class="wrow">${cs.map(x => `<div class="wbox sm"><span class="hj">${x}</span></div>`).join('')}</div>
+      <div class="b-hm">${esc(o.r)}</div><div class="w-mean">${esc(o.m)}</div>
+      ${o.s ? `<div class="b-ex w-ex"><div>${esc(o.s).replace('{}', `<mark>${esc(o.r)}</mark>`)}</div></div>` : ''}
+      ${o.note ? `<div class="b-meta">${esc(o.note)}</div>` : ''}
+      <div class="w-parts">${cs.map(x => `<span><span class="hj">${x}</span>${esc(H[x].hm)}</span>`).join('')}</div></div>`;
+}
 function drawCard() {
-  const c = cardList[cardIdx], o = H[c], ex = E.examples(c, 3);
+  const c = cardList[cardIdx], w = isWordCard();
   const a = document.activeElement, keepSel = ov.contains(a) ? (a.id === 'flip' ? '#flip' : selOf(a)) : null;
   ov.innerHTML = `<div class="cardview">
     <div class="cv-top"><button class="btn sm" data-act="closeCards">닫기</button><span>${cardBack === 'rand' ? RAND_TAG : ''}${cardIdx + 1} / ${cardList.length}</span>${canSpeak ? `<button class="btn sm" data-act="sayCard">🔊 듣기</button>` : '<span></span>'}</div>
-    <div class="flip ${cardFlip ? 'on' : ''}" data-act="flip" id="flip" role="button" tabindex="0" aria-label="카드 뒤집기 · ${cardFlip ? '뜻과 음' : '한자'} 보는 중"><div class="flip-in">
-      <div class="face front"><div class="wbox big"><span class="hj">${c}</span></div><div class="hint">눌러서 뜻과 음 보기</div></div>
-      <div class="face back"><div class="wbox sm"><span class="hj">${c}</span></div><div class="b-hm">${esc(o.hm)}</div><div class="b-meta">${E.lvName(c)} 한자 · 총 ${o.st}획</div>
-        ${ex.length ? `<div class="b-ex">${ex.map(w => `<div><span class="hj">${w.w}</span>${w.r} — ${esc(w.m)}</div>`).join('')}</div>` : ''}</div>
+    <div class="flip ${cardFlip ? 'on' : ''}" data-act="flip" id="flip" role="button" tabindex="0" aria-label="카드 뒤집기 · ${cardFlip ? (w ? '읽기와 뜻' : '뜻과 음') : (w ? '낱말' : '한자')} 보는 중"><div class="flip-in">
+      ${cardFaces(c)}
     </div></div>
     <div class="cv-acts"><button class="btn nav" data-act="cprev" ${cardIdx === 0 ? 'disabled' : ''} aria-label="앞 카드">‹</button>
       <button class="btn" data-act="cagain">다시 볼래요</button><button class="btn primary" data-act="cknow">알아요</button>
@@ -4296,7 +4475,9 @@ function drawCard() {
 }
 function moveCard(d) { const n = cardIdx + d; if (n < 0 || n >= cardList.length) return; cardIdx = n; cardFlip = false; drawCard(); }
 function markCard(k) {
-  const c = cardList[cardIdx]; S.known[c] = k; save(); if (k) SND.tap();
+  const c = cardList[cardIdx];
+  if (isWordCard()) (S.kw = S.kw || {})[c] = k; else S.known[c] = k;
+  save(); if (k) SND.tap();
   if (cardBack === 'rand' && randCard) randCard.res[c] = k;
   if (cardIdx < cardList.length - 1) moveCard(1);
   else if (cardBack === 'rand' && randCard) randCardsDone();
@@ -4311,6 +4492,7 @@ function traceFilter(t) {
   if (t === 'todo') return traceable().filter(c => !(S.traced || {})[c]);
   return lvList(t, traceable());
 }
+let traceFrom = null;   // 'dict': 한자 사전에서 연 따라 쓰기 (돌아갈 곳)
 let randTr = null, lastRandTrace = [];   // { list, done: { 한자: true }, mode: 'trace'|'solo', stars }
 function startRandTrace() {
   const list = pickRand(traceFilter(traceTab), randTraceN(), c => !!(S.traced || {})[c], lastRandTrace);
@@ -4331,7 +4513,7 @@ function randTraceDone() {
   ov.classList.add('on');
 }
 function trace() {
-  view = 'trace'; randTr = null;
+  view = 'trace'; randTr = null; traceFrom = null;
   if (traceLv !== S.level) { traceLv = S.level; traceTab = E.L ? 'n' : 'all'; }
   const tabs = lvTabs(traceFilter, 'todo', '안 써 봄');
   const list = traceFilter(traceTab), tr = S.traced || {}, so = S.solo || {};
@@ -4342,11 +4524,11 @@ function trace() {
      ${list.length ? `<div class="cgrid">${list.map((c, i) => `<button class="ctile ${tr[c] ? 'done' : ''} ${so[c] ? 'self' : ''}" data-trace="${i}" aria-label="${H[c].hm} 따라 쓰기"><span class="hj">${c}</span><small>${so[c] ? '혼자 썼어요' : tr[c] ? `${tr[c]}번 썼어요` : H[c].hm}</small></button>`).join('')}</div>`
        : `<div class="empty"><p>여기 있는 한자를 모두 한 번씩 써 봤어요! 정말 멋져요.</p><button class="btn primary" data-ttab="all">전체 보기</button></div>`}`;
 }
-function openTrace(i) { randTr = null; traceList = traceFilter(traceTab); traceIdx = i; traceMode = 'watch'; drawTrace(); }
+function openTrace(i) { randTr = null; traceFrom = null; traceList = traceFilter(traceTab); traceIdx = i; traceMode = 'watch'; drawTrace(); }
 function drawTrace() {
   view = 'traceWrite';
   const c = traceList[traceIdx], o = H[c], n = (S.traced || {})[c] || 0, sn = (S.solo || {})[c] || 0;
-  app.innerHTML = `<div class="pagehead"><button class="backbtn" data-act="traceBack">한자 고르기</button><div><h1>따라 쓰기</h1><p>${randTr ? RAND_TAG : ''}${traceIdx + 1} / ${traceList.length}${n ? ` · 이 한자를 ${n}번 썼어요${sn ? ` (혼자 ${sn}번)` : ''}` : ''}</p></div></div>
+  app.innerHTML = `<div class="pagehead"><button class="backbtn" data-act="traceBack">${traceFrom === 'dict' ? '한자 사전' : '한자 고르기'}</button><div><h1>따라 쓰기</h1><p>${randTr ? RAND_TAG : ''}${traceIdx + 1} / ${traceList.length}${n ? ` · 이 한자를 ${n}번 썼어요${sn ? ` (혼자 ${sn}번)` : ''}` : ''}</p></div></div>
   <div class="tw">
     <div class="tw-box wbox"><div id="hw" class="hw"></div></div>
     <div class="tw-side">
@@ -4464,14 +4646,181 @@ function stamps(b) {
      ${S.hist.length ? `<section class="r-box" style="margin-top:16px"><h2>모의고사 기록</h2><table class="hist"><tr><th>날짜</th><th>시험</th><th>점수</th><th></th></tr>${S.hist.slice(0, 20).map(h => `<tr><td>${h.d.slice(5).replace('-', '/')}</td><td>${esc(h.t)}</td><td><b>${h.score}점</b></td><td>${h.pass ? '<span class="pass-t">합격</span>' : ''}</td></tr>`).join('')}</table></section>` : ''}`;
 }
 
+/* ---------- 한자 사전: 손으로 써서 찾기 · 음과 뜻으로 찾기 ---------- */
+let dicTab = 'hw', dicStrokes = [], dicQ = '', dicCur = null, dicPen = null;   // 획은 쓰기 칸 크기에 대한 비율(0~1)로 저장
+function dict() {
+  view = 'dict';
+  const hw = dicTab === 'hw';
+  app.innerHTML = head('한자 사전', '모르는 한자를 써 보거나, 음과 뜻으로 찾아요') +
+    `<div class="seg dtabs" role="tablist">${[['hw', '✍ 손으로 써서 찾기'], ['txt', '가 음·뜻으로 찾기']].map(([k, v]) => `<button role="tab" aria-selected="${dicTab === k}" class="${dicTab === k ? 'on' : ''}" data-dtab="${k}">${v}</button>`).join('')}</div>
+    ${hw ? `<div class="dic">
+      <div class="dpad"><div class="wbox dbox"><canvas id="dcv" aria-label="한자를 쓰는 칸"></canvas></div>
+        <div class="dacts"><button class="btn sm" data-act="dUndo">↶ 한 획 지우기</button><button class="btn sm" data-act="dClear">모두 지우기</button></div>
+        <p class="dhint">칸에 크게 써 보세요. 획순이 조금 달라도 찾아 줘요</p></div>
+      <div class="dres" id="dres"></div></div>`
+    : `<div class="dic txt"><div class="dsrch"><input id="dicQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="음이나 뜻을 써요 (예: 수, 물)" value="${esc(dicQ)}" aria-label="음이나 뜻으로 찾기"></div>
+      <div class="dres" id="dres"></div></div>`}`;
+  if (hw) dicRedraw(); else dicPaintTxt();
+}
+const dicGrid = cs => `<div class="dgrid">${cs.map((c, i) => `<button class="${i || dicTab !== 'hw' ? '' : 'best'}" data-dch="${c}" aria-label="${esc(H[c].hm)}"><span class="hj">${c}</span><small>${esc(H[c].hm)}</small></button>`).join('')}</div>`;
+function dicRedraw() {
+  const cv = document.getElementById('dcv'); if (!cv) return;
+  const r = cv.getBoundingClientRect(), k = window.devicePixelRatio || 1;
+  cv.width = Math.round(r.width * k); cv.height = Math.round(r.height * k);
+  const g = cv.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, r.width, r.height);
+  g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#1D232B'; g.lineWidth = Math.max(8, r.width / 26);
+  [...dicStrokes, ...(dicPen ? [dicPen] : [])].forEach(st => { g.beginPath(); st.forEach(([x, y], i) => i ? g.lineTo(x * r.width, y * r.height) : g.moveTo(x * r.width, y * r.height)); if (st.length === 1) g.lineTo(st[0][0] * r.width + .1, st[0][1] * r.height); g.stroke(); });
+  if (dicPen) return;
+  const el = document.getElementById('dres'); if (!el) return;
+  const cs = HWFIND.find(dicStrokes, 8, c => !!H[c]);
+  el.innerHTML = cs.length ? `<h3>이 한자인가요? · 눌러서 보기</h3>${dicGrid(cs)}` : `<p class="dempty">한 획 쓸 때마다 비슷한 한자를 여기에 보여 줘요.</p>`;
+}
+// 음(두음법칙으로 바뀐 소리 포함)이나 훈으로 찾기. 한자를 바로 넣어도 찾음
+function dicFind(q) {
+  q = q.replace(/\s+/g, ''); if (!q) return [];
+  const all = Object.keys(H), hit = new Set([...q].filter(c => H[c]));
+  const byLv = a => a.sort((x, y) => H[x].li - H[y].li);
+  byLv(all.filter(c => H[c].eum === q || DUEUM[H[c].eum] === q)).forEach(c => hit.add(c));
+  byLv(all.filter(c => H[c].hun.replace(/\s/g, '') === q)).forEach(c => hit.add(c));
+  // 두 글자 이상이면 뜻의 일부로도 찾음 ('하늘' → 하늘 천). 한 글자는 너무 많이 걸려서 음·뜻이 똑같은 것만
+  if (q.length > 1) byLv(all.filter(c => H[c].hm.replace(/\s/g, '').includes(q))).forEach(c => hit.add(c));
+  return [...hit].slice(0, 60);
+}
+function dicPaintTxt() {
+  const el = document.getElementById('dres'); if (!el) return;
+  const cs = dicFind(dicQ);
+  el.innerHTML = !dicQ.trim() ? `<p class="dempty">'수'처럼 음을 쓰거나, '물'처럼 뜻을 써 보세요.</p>`
+    : cs.length ? `<h3>${cs.length}자를 찾았어요</h3>${dicGrid(cs)}` : `<p class="dempty">'${esc(dicQ.trim())}'(으)로 찾은 한자가 없어요. 다른 말로 찾아볼까요?</p>`;
+}
+app.addEventListener('input', e => { if (e.target.id === 'dicQ') { dicQ = e.target.value; dicPaintTxt(); } });
+app.addEventListener('pointerdown', e => {
+  const cv = e.target.closest && e.target.closest('#dcv'); if (!cv) return;
+  e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {}
+  const r = cv.getBoundingClientRect(), at = ev => [(ev.clientX - r.left) / r.width, (ev.clientY - r.top) / r.height];
+  dicPen = [at(e)];
+  const mv = ev => { dicPen.push(at(ev)); dicRedraw(); };
+  const up = () => { cv.removeEventListener('pointermove', mv); cv.removeEventListener('pointerup', up); cv.removeEventListener('pointercancel', up); if (dicPen) dicStrokes.push(dicPen); dicPen = null; dicRedraw(); };
+  cv.addEventListener('pointermove', mv); cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+});
+window.addEventListener('resize', () => { if (view === 'dict' && dicTab === 'hw') dicRedraw(); });
+// 이 한자가 들어간 낱말: 모든 급수의 낱말 가운데 낮은 급수부터
+function dicWords(c) { return engineFor('g3').WL.filter(w => w.w.includes(c)).sort((a, b) => a.li - b.li).slice(0, 5); }
+function dictCard(c) {
+  const o = H[c], ws = dicWords(c); dicCur = c;
+  ov.innerHTML = `<div class="cardview dcard"><div class="cv-top"><button class="btn sm" data-act="closeOv">‹ 찾기로</button><span>한자 사전</span>${canSpeak ? `<button class="btn sm" data-act="dSay">🔊 듣기</button>` : '<span></span>'}</div>
+    <div class="dface"><div class="wbox dbig" id="dAnim"><span class="hj">${c}</span></div>
+      <div class="b-hm">${esc(o.hm)}</div><div class="b-meta">${E.lvName(c)} 한자 · 총 ${o.st}획${o.li > E.L ? ` · 지금 공부하는 ${E.LV.name}보다 높은 한자예요` : ''}</div>
+      <div class="dacts">${HWDATA[c] ? `<button class="pill" data-act="dAnim">▶ 획순 보기</button>` : ''}${o.trace ? `<button class="pill soft" data-act="dTrace">✍ 따라 쓰기</button>` : ''}</div>
+      ${ws.length ? `<div class="b-ex"><b>이 한자가 들어간 낱말</b>${ws.map(w => `<div><span class="hj">${w.w}</span>${esc(w.r)} — ${esc(w.m)}</div>`).join('')}</div>` : ''}</div></div>`;
+  ov.classList.add('on', 'cards');
+}
+function dicAnimate() {
+  const el = document.getElementById('dAnim'); if (!el || typeof HanziWriter === 'undefined' || !HWDATA[dicCur]) return;
+  const size = Math.floor(el.getBoundingClientRect().width) - 4;
+  el.innerHTML = '<div></div>';
+  HanziWriter.create(el.firstChild, dicCur, { width: size, height: size, padding: Math.round(size * 0.07), renderer: 'svg', showCharacter: false, showOutline: true,
+    strokeColor: '#1D232B', outlineColor: '#CBD3DE', strokeAnimationSpeed: 0.7, delayBetweenStrokes: 450, charDataLoader: (ch, done) => done(HWDATA[ch]) }).animateCharacter();
+}
+
+/* ---------- 공부 시간 정하기 (빨간 판이 줄어드는 타이머) ----------
+   한 번에 공부할 시간을 정함. 앱을 끄고 30분 안에 다시 켜면 이어서 재고, 그보다 오래 쉬면 새로 잼.
+   화면이 꺼져 있거나 다른 앱을 보는 동안에는 재지 않음. 모의고사를 푸는 중이면 시험을 낼 때까지 기다림 */
+const TL_GAP = 30 * 60e3;
+const tlLeft = () => S.set.tlMin * 60e3 + (S.tlRun ? S.tlRun.extra - S.tlRun.used : 0);
+function tlReset() { S.tlRun = { used: 0, extra: 0, at: Date.now(), told: false }; save(); }
+// 타이머 그림: 네모난 몸통, 숫자는 시계 방향, 남은 분만큼 빨간 판
+function tlFace(min, size, nums = true) {
+  const P = (r, m) => { const a = m / 60 * 2 * Math.PI; return [150 + r * Math.sin(a), 150 - r * Math.cos(a)]; };
+  const [x, y] = P(112, min);
+  let s = `<svg width="${size}" height="${size}" viewBox="0 0 300 300" aria-hidden="true"><rect x="4" y="4" width="292" height="292" rx="46" fill="#F4F4F2" stroke="#CFD3D8" stroke-width="5"/><circle cx="150" cy="150" r="128" fill="#fff"/>`;
+  if (min >= 60) s += '<circle cx="150" cy="150" r="112" fill="#E0362C"/>';
+  else if (min > 0) s += `<path d="M150 150 L150 38 A112 112 0 ${min > 30 ? 1 : 0} 1 ${x.toFixed(1)} ${y.toFixed(1)} Z" fill="#E0362C"/>`;
+  if (nums) {
+    for (let i = 0; i < 60; i++) { const big = i % 5 === 0, [x1, y1] = P(big ? 114 : 120, i), [x2, y2] = P(127, i); s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#1F2A37" stroke-width="${big ? 3 : 1.3}"/>`; }
+    for (let m = 0; m < 60; m += 5) { const [nx, ny] = P(100, m); s += `<text x="${nx.toFixed(1)}" y="${(ny + 6).toFixed(1)}" text-anchor="middle" font-size="17" font-weight="900" fill="${m && m < min ? '#fff' : '#1F2A37'}">${m}</text>`; }
+    s += `<circle cx="150" cy="150" r="26" fill="#fff" stroke="#BFC5CC" stroke-width="3"/><rect x="146" y="128" width="8" height="44" rx="4" fill="#BFC5CC" transform="rotate(${min * 6} 150 150)"/>`;
+  } else s += '<circle cx="150" cy="150" r="20" fill="#fff" stroke="#BFC5CC" stroke-width="8"/>';
+  return s + '</svg>';
+}
+function tlMiniHTML() {
+  const left = Math.max(0, tlLeft()), m = Math.ceil(left / 60e3);
+  return `${tlFace(Math.min(60, left / 60e3), 30, false)}<span>${left > 0 ? `${m}분 남음` : '시간 끝'}</span>`;
+}
+function tlDialPaint() {
+  const d = document.getElementById('tlDial'); if (!d) return;
+  const m = S.set.tlMin;
+  d.innerHTML = tlFace(m, 280); d.setAttribute('aria-valuenow', m); d.setAttribute('aria-valuetext', `${m}분`);
+  const t = document.getElementById('tlMinTx'); if (t) t.textContent = `${m}분`;
+  document.querySelectorAll('[data-tlm]').forEach(b => b.classList.toggle('on', +b.dataset.tlm === m));
+}
+function tlSection() {
+  const m = S.set.tlMin, sw = S.set.tlOn;
+  return `<section class="r-box"><h2>⏰ 공부 시간 정하기</h2>
+    <div class="tog"><span>한 번에 공부할 시간 정하기<small>정한 시간이 지나면 '오늘은 여기까지' 창이 나와요. 앱을 끄고 30분 안에 다시 켜면 이어서 재요</small></span><button class="sw ${sw ? 'on' : ''}" data-set="tlOn" role="switch" aria-checked="${sw}" aria-label="한 번에 공부할 시간 정하기"></button></div>
+    <div class="tlbody ${sw ? '' : 'off'}" id="tlBody">
+      <div id="tlDial" class="tldial" role="slider" tabindex="0" aria-label="한 번에 공부할 시간" aria-valuemin="5" aria-valuemax="60" aria-valuenow="${m}" aria-valuetext="${m}분">${tlFace(m, 280)}</div>
+      <div class="tlinfo"><div class="tlbig">한 번에 <b id="tlMinTx">${m}분</b></div>
+        <p class="note">빨간 판을 손가락으로 돌려서 정해요. 5분씩 맞춰져요 (5분 ~ 60분).</p>
+        <div class="tlchips">${[15, 30, 45, 60].map(v => `<button class="${v === m ? 'on' : ''}" data-tlm="${v}">${v}분</button>`).join('')}</div></div>
+      <div class="tog tlmode"><span>시간이 다 되면<small>모의고사를 푸는 중이면 그 시험을 낼 때까지 기다려 줘요</small></span><span class="seg seg-sm seg2">${[['tell', '알려 주기만'], ['rest', '쉬게 하기']].map(([k, v]) => `<button class="${S.set.tlMode === k ? 'on' : ''}" data-tlmode="${k}">${v}</button>`).join('')}</span></div>
+    </div></section>`;
+}
+// 바늘 돌리기: 누른 곳의 각도를 5분 단위로. 맨 위(0)를 넘어갈 때 60분↔5분으로 튀지 않게 막음
+function tlSetAngle(ev) {
+  const d = document.getElementById('tlDial'), r = d.getBoundingClientRect();
+  const a = Math.atan2(ev.clientX - (r.left + r.width / 2), -(ev.clientY - (r.top + r.height / 2)));
+  let m = Math.round(((a + 2 * Math.PI) % (2 * Math.PI)) / (2 * Math.PI) * 12) * 5;
+  const prev = S.set.tlMin;
+  if (m === 0 || m === 60) m = prev >= 30 ? 60 : 5;
+  if (prev >= 50 && m <= 10) m = 60;
+  if (prev <= 10 && m >= 50) m = 5;
+  m = Math.max(5, Math.min(60, m));
+  if (m !== prev) { S.set.tlMin = m; tlDialPaint(); SND.tap(); }
+}
+app.addEventListener('pointerdown', e => {
+  const d = e.target.closest && e.target.closest('#tlDial'); if (!d) return;
+  e.preventDefault(); try { d.setPointerCapture(e.pointerId); } catch (x) {}
+  tlSetAngle(e);
+  const mv = ev => tlSetAngle(ev);
+  const up = () => { d.removeEventListener('pointermove', mv); d.removeEventListener('pointerup', up); d.removeEventListener('pointercancel', up); save(); };
+  d.addEventListener('pointermove', mv); d.addEventListener('pointerup', up); d.addEventListener('pointercancel', up);
+});
+document.addEventListener('keydown', e => {
+  if (!document.activeElement || document.activeElement.id !== 'tlDial') return;
+  const k = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key]; if (!k) return;
+  e.preventDefault(); S.set.tlMin = Math.max(5, Math.min(60, S.set.tlMin + k)); save(); tlDialPaint();
+});
+function tlUp() {
+  hush(); if (writer) { try { writer.cancelQuiz(); } catch (e) {} }
+  ov.classList.remove('cards');
+  ov.innerHTML = `<div class="dialog tlup"><div class="tlface">${tlFace(0, 120, false)}</div><h2>오늘은 여기까지!</h2><p>${S.set.tlMin}분 동안 열심히 했어요.<br>공부한 기록은 저장돼 있어요. 다음에 또 만나요.</p>
+    <div class="acts"><button class="btn" data-act="tlMore">부모님: 10분 더</button><button class="btn primary" data-act="tlOff">끄기</button></div></div>`;
+  ov.classList.add('on');
+}
+let tlLast = performance.now(), tlSaved = 0;
+setInterval(() => {
+  const now = performance.now(), dt = Math.min(now - tlLast, 3000); tlLast = now;
+  if (!S.set.tlOn) return;
+  if (!S.tlRun || Date.now() - S.tlRun.at > TL_GAP) tlReset();
+  if (document.hidden) return;
+  const r = S.tlRun; r.used += dt; r.at = Date.now();
+  if (now - tlSaved > 15000) { tlSaved = now; save(); }
+  const el = document.getElementById('tlMini'); if (el) el.innerHTML = tlMiniHTML();
+  if (tlLeft() > 0 || (view === 'quiz' && sess && sess.mode === 'exam')) return;
+  if (S.set.tlMode === 'tell') { if (!r.told) { r.told = true; save(); hush(); notice('공부 시간이 다 됐어요', `${S.set.tlMin}분 동안 열심히 했어요. 이제 쉬어 볼까요?`); } return; }
+  if (!ov.querySelector('.tlup, .gate')) tlUp();
+}, 1000);
+
 /* ---------- 부모님 확인 (두 자리 × 두 자리 곱셈) ---------- */
-let gateQ = null, gateIn = '';
-function gate(msg) {
+let gateQ = null, gateIn = '', gateThen = null, gateWhy = '';
+// then: 맞히면 할 일 (없으면 설정 열기), why: 왜 부모님 확인이 필요한지
+function gate(msg, then = null, why = '설정은 부모님만 바꿀 수 있어요.') {
+  gateThen = then; gateWhy = why;
   const r = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
   let a, b;
   do { a = r(13, 59); b = r(13, 39); } while (a % 10 === 0 || b % 10 === 0 || a % 11 === 0 || b % 11 === 0 || a === b);
   gateQ = { a, b }; gateIn = '';
-  ov.innerHTML = `<div class="gate"><h2>부모님 확인</h2><p>설정은 부모님만 바꿀 수 있어요.<br>아래 곱셈의 답을 눌러 주세요.</p>
+  ov.innerHTML = `<div class="gate"><h2>부모님 확인</h2><p>${gateWhy}<br>아래 곱셈의 답을 눌러 주세요.</p>
     <div class="q">${a} × ${b} = ?</div><div class="ans" id="gateAns">&nbsp;</div><p class="gmsg" id="gateMsg">${msg || ''}</p>
     <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-key="${n}">${n}</button>`).join('')}<button class="del" data-key="del">지우기</button><button data-key="0">0</button><button class="ok" data-key="ok">확인</button></div>
     <div class="acts"><button class="btn" data-act="closeOv">돌아가기</button></div></div>`;
@@ -4480,8 +4829,8 @@ function gate(msg) {
 function gateKey(k) {
   if (!gateQ) return;
   if (k === 'ok') {
-    if (gateIn && +gateIn === gateQ.a * gateQ.b) { gateQ = null; closeOv(); return go('parent'); }
-    SND.no(); return gate('답이 달라요. 새 문제로 다시 해 볼까요?');
+    if (gateIn && +gateIn === gateQ.a * gateQ.b) { const f = gateThen; gateQ = null; gateThen = null; closeOv(); return f ? f() : go('parent'); }
+    SND.no(); return gate('답이 달라요. 새 문제로 다시 해 볼까요?', gateThen, gateWhy);
   }
   if (k === 'del') gateIn = gateIn.slice(0, -1); else if (gateIn.length < 5) gateIn += k;
   SND.tap();
@@ -4558,7 +4907,7 @@ function checkProfile(st) {
   const obj = v => v == null || (typeof v === 'object' && !Array.isArray(v));
   const arr = v => v == null || Array.isArray(v);
   return num(st.stars) && (st.bank == null || num(st.bank)) && arr(st.stamps) && arr(st.hist) && arr(st.doneIds)
-    && obj(st.known) && obj(st.wrong) && obj(st.traced) && obj(st.set) && obj(st.best) && obj(st.cur)
+    && obj(st.known) && obj(st.kw) && obj(st.wrong) && obj(st.traced) && obj(st.set) && obj(st.best) && obj(st.cur)
     && (st.level == null || LEVELS.some(l => l.k === st.level))
     && (st.stamps || []).every(x => x && typeof x === 'object') && (st.hist || []).every(x => x && typeof x === 'object' && typeof x.score === 'number');
 }
@@ -4623,6 +4972,7 @@ function parent() {
       <div class="tog"><span>한자 카드 '아무거나' 장수<small>섞어서 한 번에 보는 카드 수예요</small></span><span class="seg seg-sm">${RAND_CARDS.map(r => `<button class="${randCardsN() === r ? 'on' : ''}" data-rc="${r}">${r}장</button>`).join('')}</span></div>
       <div class="tog"><span>따라 쓰기 '아무거나' 글자 수<small>섞어서 이어 쓰는 한자 수예요</small></span><span class="seg seg-sm">${RAND_TRACE.map(r => `<button class="${randTraceN() === r ? 'on' : ''}" data-rt="${r}">${r}자</button>`).join('')}</span></div>
     </section>
+    ${tlSection()}
     <section class="r-box"><h2>공부할 급수</h2>
       <p class="note" style="margin:0">${nm}의 모의고사, 유형별 연습, 한자 카드, 따라 쓰기가 모두 고른 급수에 맞춰져요.</p>
       <div class="lvgrid">${LEVELS.map(x => `<button class="lvbtn ${x.k === S.level ? 'on' : ''}" data-lv="${x.k}" aria-pressed="${x.k === S.level}"><b>${x.name}</b><small>${x.n.toLocaleString()}자</small></button>`).join('')}</div>
@@ -4654,7 +5004,7 @@ function parent() {
 
 /* ---------- 누르기 처리 ---------- */
 function onTap(e) {
-  const t = e.target.closest('[data-go],[data-act],[data-opt],[data-jump],[data-tab],[data-card],[data-set],[data-board],[data-ttab],[data-trace],[data-tmode],[data-rate],[data-rc],[data-rt],[data-orient],[data-pick],[data-av],[data-bg],[data-lv],[data-weak],[data-key]');
+  const t = e.target.closest('[data-go],[data-act],[data-opt],[data-jump],[data-tab],[data-card],[data-set],[data-board],[data-ttab],[data-trace],[data-tmode],[data-rate],[data-rc],[data-rt],[data-orient],[data-pick],[data-av],[data-bg],[data-lv],[data-weak],[data-key],[data-word],[data-wtab],[data-dch],[data-dtab],[data-tlm],[data-tlmode]');
   if (!t || t.disabled) return;
   const d = t.dataset;
   if (d.go) return go(d.go);
@@ -4686,7 +5036,17 @@ function onTap(e) {
   }
   if (d.rt) { S.set.randTrace = +d.rt; save(); return parent(); }
   if (d.card != null) return openCard(+d.card);
-  if (d.set) { S.set[d.set] = !S.set[d.set]; save(); t.classList.toggle('on', S.set[d.set]); t.setAttribute('aria-checked', S.set[d.set]); if (d.set === 'sound' && S.set.sound) SND.tap(); return; }
+  if (d.word != null) return openCard(+d.word, wordFilter(wordTab), 'words');
+  if (d.wtab) { wordTab = d.wtab; return words(); }
+  if (d.dch) return dictCard(d.dch);
+  if (d.dtab) { dicTab = d.dtab; return dict(); }
+  if (d.tlm) { S.set.tlMin = +d.tlm; save(); return tlDialPaint(); }
+  if (d.tlmode) { S.set.tlMode = d.tlmode; save(); return parent(); }
+  if (d.set) {
+    S.set[d.set] = !S.set[d.set]; save(); t.classList.toggle('on', S.set[d.set]); t.setAttribute('aria-checked', S.set[d.set]); if (d.set === 'sound' && S.set.sound) SND.tap();
+    if (d.set === 'tlOn') { tlReset(); const b = document.getElementById('tlBody'); if (b) b.classList.toggle('off', !S.set.tlOn); }
+    return;
+  }
   switch (d.act) {
     case 'exam':
       if (S.cur) return confirmBox('풀던 모의고사가 있어요', `${esc(S.cur.title)}를 이어서 풀까요, 아니면 새로 시작할까요? 새로 시작하면 풀던 답은 사라져요.`, () => { S.cur = null; save(); startExam(); }, '새로 시작', '취소');
@@ -4706,6 +5066,13 @@ function onTap(e) {
     case 'todayNext': S.todayPick = { d: todayStr(), lv: S.level, c: nextTodayChar() }; save(); SND.tap(); home(); focusQuiet(document.querySelector('[data-act="todayNext"]')); return;
     case 'sayToday': return speak(H[todayChar()].hm.replace('(뫼)', ''));
     case 'gate': return gate();
+    case 'dUndo': dicStrokes.pop(); return dicRedraw();
+    case 'dClear': dicStrokes = []; return dicRedraw();
+    case 'dSay': return speak(H[dicCur].hm.replace('(뫼)', ''));
+    case 'dAnim': return dicAnimate();
+    case 'dTrace': closeOv(); randTr = null; traceFrom = 'dict'; traceList = [dicCur]; traceIdx = 0; traceMode = 'watch'; return drawTrace();
+    case 'tlMore': return gate('', () => { S.tlRun.extra += 10 * 60e3; S.tlRun.told = false; save(); if (view === 'home') home(); }, '10분 더 하려면 부모님 확인이 필요해요.');
+    case 'tlOff': return offApp();
     case 'weakGo': return startWeak();
     case 'install': if (installEvt) { installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; parent(); }); } return;
     case 'say': return speak(sayOf(sess.qs[sess.idx]));
@@ -4724,8 +5091,8 @@ function onTap(e) {
     case 'again': return startPractice(sess.kind);
     case 'retryLast': return startWrong(sess.lastWrong);
     case 'wrongGo': return startWrong(Object.values(S.wrong));
-    case 'flip': { const f = document.getElementById('flip'); if (f && f.dataset.swiped) { delete f.dataset.swiped; return; } cardFlip = !cardFlip; f.classList.toggle('on', cardFlip); if (cardFlip && S.set.speak) speak(H[cardList[cardIdx]].hm.replace('(뫼)', '')); return; }
-    case 'sayCard': return speak(H[cardList[cardIdx]].hm.replace('(뫼)', ''));
+    case 'flip': { const f = document.getElementById('flip'); if (f && f.dataset.swiped) { delete f.dataset.swiped; return; } cardFlip = !cardFlip; f.classList.toggle('on', cardFlip); if (cardFlip && S.set.speak) speak(cardSay()); return; }
+    case 'sayCard': return speak(cardSay());
     case 'who': return go('who');
     case 'whoBack': return R.profiles.length > 1 ? who() : go('home');
     case 'editBack': return go('parent');
@@ -4749,7 +5116,7 @@ function onTap(e) {
         syncRoot(); who();
       }, '지우기');
     }
-    case 'traceBack': if (writer) { try { writer.cancelQuiz(); } catch (e) {} writer = null; } return trace();
+    case 'traceBack': if (writer) { try { writer.cancelQuiz(); } catch (e) {} writer = null; } if (traceFrom === 'dict') { traceFrom = null; return go('dict'); } return trace();
     case 'traceAgain': return startWriter(false);
     case 'traceSay': return speak(H[traceList[traceIdx]].hm.replace('(뫼)', ''));
     case 'tprev': if (traceIdx > 0) { traceIdx--; traceMode = 'watch'; drawTrace(); } return;
@@ -4768,7 +5135,7 @@ function onTap(e) {
 app.addEventListener('click', onTap);
 // 파일을 읽은 뒤 선택 칸을 비워, 같은 파일을 다시 골라도 다시 읽게 함
 app.addEventListener('change', e => { if (e.target.id === 'restoreFile' && e.target.files[0]) { const f = e.target.files[0]; e.target.value = ''; restoreRec(f); } });
-ov.addEventListener('click', e => { if (e.target === ov && !ov.querySelector('.cardview')) { if (view === 'quiz' && ov.querySelector('.dialog #yesBtn') && /채점하기/.test(ov.textContent)) return; closeOv(); return; } onTap(e); });
+ov.addEventListener('click', e => { if (e.target === ov && !ov.querySelector('.cardview, .tlup')) { if (view === 'quiz' && ov.querySelector('.dialog #yesBtn') && /채점하기/.test(ov.textContent)) return; closeOv(); return; } onTap(e); });
 document.addEventListener('keydown', e => {
   if (e.key === 'Tab' && ov.classList.contains('on')) {
     const f = [...ov.querySelectorAll('button:not([disabled]), [tabindex="0"], input:not([hidden]), a[href]')].filter(el => el.getClientRects().length);
@@ -4778,7 +5145,8 @@ document.addEventListener('keydown', e => {
     }
     return;
   }
-  if (e.key === 'Escape' && ov.classList.contains('on') && !ov.querySelector('.gate')) {
+  if (e.key === 'Escape' && ov.classList.contains('on') && !ov.querySelector('.gate, .tlup')) {
+    if (ov.querySelector('.dcard')) return closeOv();
     if (ov.querySelector('.cardview')) return cardsBack();
     const sm = ov.querySelector('.sumd'); if (sm) { closeOv(); if (writer) { try { writer.cancelQuiz(); } catch (e) {} writer = null; } randTr = null; return sm.dataset.back === 'trace' ? trace() : cards(); }
     if (!(view === 'quiz' && /채점하기/.test(ov.textContent))) return closeOv();
