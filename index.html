@@ -675,7 +675,7 @@ const HWDATA = {"一":{"strokes":["M 518 382 Q 572 385 623 389 Q 758 399 900 383
 </script>
 <script>
 "use strict";
-const APP_VERSION = 'v26.12.07.13.05';
+const APP_VERSION = 'v26.12.07.13.47';
 /* ===== 대한검정회 6급 선정한자 70자 (8급 30 + 7급 신출 20 + 6급 신출 20) =====
    [한자, 훈, 음, 등급, 총획, 분류]  — 훈음은 대한검정회 「신출한자 표제훈음」 기준 */
 const CHARS = [
@@ -4652,7 +4652,7 @@ function dict() {
   view = 'dict';
   const hw = dicTab === 'hw';
   app.innerHTML = head('한자 사전', '모르는 한자를 써 보거나, 음과 뜻으로 찾아요') +
-    `<div class="seg dtabs" role="tablist">${[['hw', '✍ 손으로 써서 찾기'], ['txt', '가 음·뜻으로 찾기']].map(([k, v]) => `<button role="tab" aria-selected="${dicTab === k}" class="${dicTab === k ? 'on' : ''}" data-dtab="${k}">${v}</button>`).join('')}</div>
+    `<div class="seg dtabs" role="tablist">${[['hw', '✍ 손으로 써서 찾기'], ['txt', '💬 음·뜻으로 찾기']].map(([k, v]) => `<button role="tab" aria-selected="${dicTab === k}" class="${dicTab === k ? 'on' : ''}" data-dtab="${k}">${v}</button>`).join('')}</div>
     ${hw ? `<div class="dic">
       <div class="dpad"><div class="wbox dbox"><canvas id="dcv" aria-label="한자를 쓰는 칸"></canvas></div>
         <div class="dacts"><button class="btn sm" data-act="dUndo">↶ 한 획 지우기</button><button class="btn sm" data-act="dClear">모두 지우기</button></div>
