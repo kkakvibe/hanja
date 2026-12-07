@@ -617,7 +617,7 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 .dpad,.dres,.dsrch{background:#fff;border:2px solid var(--line);border-radius:var(--r-lg);padding:16px}
 .dpad{display:grid;gap:12px;justify-items:center}
 .dbox{width:min(80vw,520px)}
-@media (orientation:landscape) and (min-width:880px){.dbox{width:min(calc(100vh - 350px),480px)}}
+@media (orientation:landscape) and (min-width:880px){.dbox{width:min(calc(100vh - 420px),480px)}}
 .dbox canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:none;cursor:crosshair}
 .dacts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .dhint,.dempty{color:var(--muted);font-weight:700;margin:0;text-align:center}
@@ -662,6 +662,15 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 .ctoast-in b{display:block;font-size:1.15rem}.ctoast-in span{color:var(--muted);font-weight:700}
 @keyframes ctoast{from{opacity:0;transform:translate(-50%,-12px)}}
 @media (prefers-reduced-motion:reduce){.ctoast{animation:none}}
+/* 화면마다 '별 받는 법' 한 줄 */
+.shint{display:flex;gap:10px;align-items:center;justify-content:center;width:fit-content;max-width:100%;margin:0 auto 14px;background:#FFF4D6;border:2px solid #F1CF97;border-radius:16px;padding:8px 16px;font-weight:700;color:#6B4A00;text-align:center}
+.shint b{color:#1F2A37}
+.srules{background:#fff;border:2px solid var(--line);border-radius:var(--r-lg);padding:16px 18px;margin:16px 0}
+.srules h2{margin:0 0 10px;font-size:1.25rem}
+.srules dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0;font-weight:700}
+.srules dt{color:var(--muted)}.srules dd{margin:0}
+.srules p{margin:10px 0 0;color:var(--muted);font-weight:700}
+@media (max-width:520px){.srules dl{grid-template-columns:1fr;gap:2px}.srules dd{margin-bottom:8px}}
 
 </style>
 </head>
@@ -682,7 +691,7 @@ const HWDATA = {"一":{"strokes":["M 518 382 Q 572 385 623 389 Q 758 399 900 383
 </script>
 <script>
 "use strict";
-const APP_VERSION = 'v26.12.07.15.19';
+const APP_VERSION = 'v26.12.07.18.27';
 /* ===== 대한검정회 6급 선정한자 70자 (8급 30 + 7급 신출 20 + 6급 신출 20) =====
    [한자, 훈, 음, 등급, 총획, 분류]  — 훈음은 대한검정회 「신출한자 표제훈음」 기준 */
 const CHARS = [
@@ -4064,7 +4073,7 @@ function examList() {
   const h = mine.slice(0, 10), next = mine.length + 1;
   const best = Math.max(0, ...mine.map(x => x.score)), passN = mine.filter(x => x.pass).length;
   const rows = h.map(x => `<div class="r-row"><div class="nm">${esc(x.t)}<small>${x.d.slice(5).replace('-', '/')}</small></div><div class="bar"><i class="ok" style="width:${x.score}%;${x.pass ? '' : 'background:var(--muted)'}"></i></div><div class="ct wide">${x.score}점${x.pass ? ' <span class="pass-t">합격</span>' : ''}</div></div>`).join('');
-  app.innerHTML = head('실전 모의고사', `${E.LV.name} · 50문제 · 40분 · 70점(35문제) 이상이면 합격`) +
+  app.innerHTML = head('실전 모의고사', `${E.LV.name} · 50문제 · 40분 · 70점(35문제) 이상이면 합격`) + starHint('맞힌 문제마다 별 1개 · 합격하면 별 10개 더, 합격 도장도 받아요') +
     `<section class="exam-start">
        <div><h2>${E.LV.name} ${next}번째 모의고사</h2><p>시작할 때마다 새로운 문제가 나와요. 실제 시험처럼 1번부터 50번까지 유형 순서가 같아요.${S.set.timer ? ' 화면을 끄거나 쉬었다 하면 시계도 멈춰요.' : ''}</p></div>
        <button class="btn primary big-start" data-act="exam">새 모의고사 시작</button>
@@ -4082,7 +4091,7 @@ function practiceList() {
     return `<button class="ptile" data-act="prac" data-k="${k}"><span class="pw">${[...p.sample].map(c => `<span class="wbox sm"><span class="hj">${c}</span></span>`).join('')}</span>
       <span><span class="t">${p.name}</span><br><span class="s">${p.desc}</span>${r != null ? `<br><span class="rate">맞힌 비율 ${r}%</span>` : ''}</span></button>`;
   }).join('');
-  app.innerHTML = head('유형별 연습', '10문제씩 풀고, 한 문제마다 바로 채점해요') +
+  app.innerHTML = head('유형별 연습', '10문제씩 풀고, 한 문제마다 바로 채점해요') + starHint('맞힐 때마다 별 1개') +
     `<div class="ptiles">${tiles}<button class="ptile mix" data-act="prac" data-k="mix"><span class="pw"><span class="wbox sm"><span class="hj">十</span></span></span><span><span class="t">골고루 섞어서</span><br><span class="s">여러 유형을 한꺼번에 10문제</span></span></button></div>`;
 }
 
@@ -4411,7 +4420,7 @@ function cards() {
   const tabs = lvTabs(cardFilter, 'unk', '아직 몰라요');
   const list = cardFilter(cardTab);
   const rn = randCardsN(), tn = (tabs.find(x => x[0] === cardTab) || ['', '전체'])[1];
-  app.innerHTML = head('한자 카드', '카드를 누르면 크게 보고, 뒤집어서 뜻과 음을 확인해요') +
+  app.innerHTML = head('한자 카드', '카드를 누르면 크게 보고, 뒤집어서 뜻과 음을 확인해요') + starHint('카드를 뒤집어 10장 보면 별 1개 (하루 5개까지)') +
     `${levelSeg(tabs, cardTab, 'tab')}
      ${list.length ? randBar('randCards', `아무거나 ${Math.min(rn, list.length)}장`, list.length > rn ? `'${tn}' ${list.length}자 가운데 ${rn}장을 섞어서 보여 줘요` : list.length === 1 ? `'${tn}' 1자를 보여 줘요` : `'${tn}' ${list.length}자를 모두 섞어서 보여 줘요`) : ''}
      ${list.length ? `<div class="cgrid">${list.map((c, i) => `<button class="ctile ${S.known[c] ? 'known' : ''}" data-card="${i}" aria-label="${H[c].hm}"><span class="hj">${c}</span><small>${H[c].hm}</small></button>`).join('')}</div>`
@@ -4433,7 +4442,7 @@ function words() {
   const base = E.L ? [['n', `${E.LV.name} 신출`], ['p', `${LEVELS[E.L - 1].name} 신출`], ['all', '전체']] : [['all', '전체']];
   const tabs = [...base, ['unk', '아직 몰라요']].map(([k, nm]) => [k, nm, wordFilter(k).length]);
   const list = wordFilter(wordTab), kw = S.kw || {};
-  app.innerHTML = head('낱말 카드', '카드를 누르면 크게 보고, 뒤집어서 읽기와 뜻을 확인해요') +
+  app.innerHTML = head('낱말 카드', '카드를 누르면 크게 보고, 뒤집어서 읽기와 뜻을 확인해요') + starHint('카드를 뒤집어 10장 보면 별 1개 (하루 5개까지)') +
     `${levelSeg(tabs, wordTab, 'wtab', '개')}
      ${list.length ? `<div class="cgrid wgrid">${list.map((w, i) => `<button class="ctile wtile ${kw[w] ? 'known' : ''}" data-word="${i}" aria-label="${esc(E.W[w].r)}"><span class="hj">${w}</span><small>${esc(E.W[w].r)}</small></button>`).join('')}</div>`
        : `<div class="empty"><p>모든 낱말을 다 외웠어요! 정말 대단해요.</p><button class="btn primary" data-wtab="all">전체 카드 보기</button></div>`}`;
@@ -4543,7 +4552,7 @@ function trace() {
   const tabs = lvTabs(traceFilter, 'todo', '안 써 봄');
   const list = traceFilter(traceTab), tr = S.traced || {}, so = S.solo || {};
   const rn = randTraceN(), tn = (tabs.find(x => x[0] === traceTab) || ['', '전체'])[1];
-  app.innerHTML = head('따라 쓰기', '쓸 한자를 고르세요. 쓰는 순서를 보고, 한 획씩 따라 써요') +
+  app.innerHTML = head('따라 쓰기', '쓸 한자를 고르세요. 쓰는 순서를 보고, 한 획씩 따라 써요') + starHint('같이 쓰기 별 1개 · 혼자 쓰기 별 2개') +
     `${levelSeg(tabs, traceTab, 'ttab')}
      ${list.length ? randBar('randTrace', `아무거나 ${Math.min(rn, list.length)}자`, list.length > rn ? `'${tn}' 한자 가운데 ${rn}자를 골라 이어서 써요` : list.length === 1 ? `'${tn}' 1자를 써요` : `'${tn}' ${list.length}자를 모두 섞어 이어서 써요`) : ''}
      ${list.length ? `<div class="cgrid">${list.map((c, i) => `<button class="ctile ${tr[c] ? 'done' : ''} ${so[c] ? 'self' : ''}" data-trace="${i}" aria-label="${H[c].hm} 따라 쓰기"><span class="hj">${c}</span><small>${so[c] ? '혼자 썼어요' : tr[c] ? `${tr[c]}번 썼어요` : H[c].hm}</small></button>`).join('')}</div>`
@@ -4637,17 +4646,23 @@ function wrongNote() {
        <p class="note">한자를 누르면 카드로 크게 볼 수 있어요. 유형별 연습을 할 때도 이 한자들이 더 자주 나와요.</p>`
     : '<p class="note">문제를 풀다 보면 자주 틀리는 한자가 여기에 모여요.</p>'}</section>`;
   if (!list.length) {
-    app.innerHTML = head('오답 노트') + weakBox + `<div class="empty" style="margin-top:16px"><p>다시 풀 문제가 없어요. 문제를 풀다가 틀리면 여기에 모여요.</p><button class="btn primary" data-go="practiceList">유형별 연습 하러 가기</button></div>`;
+    app.innerHTML = head('오답 노트') + starHint('틀렸던 문제를 다시 맞히면 별 1개') + weakBox + `<div class="empty" style="margin-top:16px"><p>다시 풀 문제가 없어요. 문제를 풀다가 틀리면 여기에 모여요.</p><button class="btn primary" data-go="practiceList">유형별 연습 하러 가기</button></div>`;
     return;
   }
   const by = {}; list.forEach(q => { by[q.sec] = (by[q.sec] || 0) + 1; });
-  app.innerHTML = head('오답 노트', `틀렸던 문제 ${list.length}개 · 다시 풀어서 맞히면 노트에서 지워져요`) + weakBox +
+  app.innerHTML = head('오답 노트', `틀렸던 문제 ${list.length}개 · 다시 풀어서 맞히면 노트에서 지워져요`) + starHint('틀렸던 문제를 다시 맞히면 별 1개') + weakBox +
     `<section class="r-box" style="margin-top:16px"><h2>다시 풀 문제</h2>${Object.entries(by).map(([k, v]) => `<div class="r-row"><div class="nm">${k}</div><div class="bar"><i style="width:${v / list.length * 100}%;background:var(--red)"></i></div><div class="ct">${v}문제</div></div>`).join('')}</section>
      <div class="wide-action"><button class="btn red" data-act="wrongGo">다시 풀기 (${Math.min(20, list.length)}문제)</button></div>`;
 }
 
 /* ---------- 도장판 ---------- */
 let stampBoard = null;
+// 도장판의 '별 받는 법' 모아 보기 (각 화면 위 starHint 문구와 같은 규칙)
+function starRules() {
+  const R = [['실전 모의고사', '맞힌 문제마다 ⭐1 · 합격하면 ⭐10 더, 합격 도장도'], ['유형별 연습', '맞힐 때마다 ⭐1'], ['오답 노트', '다시 맞히면 ⭐1'],
+    ['한자·낱말 카드', `카드를 뒤집어 ${CARD_STAR_EVERY}장 보면 ⭐1 (하루 ${CARD_STAR_MAX}개까지)`], ['따라 쓰기', '같이 쓰기 ⭐1 · 혼자 쓰기 ⭐2'], ['한자 사전', '찾기만 하면 별은 없어요 (따라 쓰면 받아요)']];
+  return `<section class="srules"><h2>⭐ 별 받는 법</h2><dl>${R.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><p>별 ${starRate()}개를 모으면 친구 도장 1개를 받아요.</p></section>`;
+}
 function stamps(b) {
   const n = S.stamps.length, cur = Math.floor(n / PER_BOARD);
   if (typeof b === 'number') stampBoard = b;
@@ -4665,7 +4680,7 @@ function stamps(b) {
   const group = (L, t) => `<h3 class="fgroup">${t} <span>${L.filter(f => meet[f.id]).length} / ${L.length}</span></h3><div class="friends">${L.map(card).join('')}</div>`;
   const col = group(FRIENDS.filter(f => !f.s), '6급 한자 친구들') + group(FRIENDS.filter(f => f.s === 2), '더 높은 급수 한자 친구들');
   app.innerHTML = head('도장판', `별 ${starRate()}개를 모을 때마다 친구 도장을 하나 받아요. 모의고사에 합격하면 '합격' 도장을 하나 더 받아요`) + tabs +
-    `<section class="bankbox"><span>⭐ 지금 모은 별 <b>${S.bank || 0}</b> / ${starRate()}</span><span class="bar"><i style="width:${(S.bank || 0) / starRate() * 100}%"></i></span><small>다음 도장까지 별 ${toNext()}개</small></section>` +
+    `<section class="bankbox"><span>⭐ 지금 모은 별 <b>${S.bank || 0}</b> / ${starRate()}</span><span class="bar"><i style="width:${(S.bank || 0) / starRate() * 100}%"></i></span><small>다음 도장까지 별 ${toNext()}개</small></section>` + starRules() +
     `<section class="board"><h2>${sb + 1}번째 도장판</h2><p>${sb < cur ? `${PER_BOARD}칸을 모두 채운 도장판이에요. 정말 잘했어요!` : `${filled}칸 채웠어요. ${PER_BOARD}칸을 다 채우면 다음 도장판이 열려요.`}${cur ? ` 지금까지 모은 도장은 모두 ${n}개예요.` : ''}</p><div class="slots">${slots}</div></section>
      <section class="board" style="margin-top:16px"><h2>도장 친구들 ${met} / ${FRIENDS.length}</h2><p>도장을 받을 때마다 누가 나올지 몰라요. 가끔 금빛 반짝 도장도 나와요.${goldN ? ` 반짝 친구 ${goldN} / ${FRIENDS.length}` : ''}</p>${col}</section>
      ${S.hist.length ? `<section class="r-box" style="margin-top:16px"><h2>모의고사 기록</h2><table class="hist"><tr><th>날짜</th><th>시험</th><th>점수</th><th></th></tr>${S.hist.slice(0, 20).map(h => `<tr><td>${h.d.slice(5).replace('-', '/')}</td><td>${esc(h.t)}</td><td><b>${h.score}점</b></td><td>${h.pass ? '<span class="pass-t">합격</span>' : ''}</td></tr>`).join('')}</table></section>` : ''}`;
@@ -4676,7 +4691,7 @@ let dicTab = 'hw', dicStrokes = [], dicQ = '', dicCur = null, dicPen = null;   /
 function dict() {
   view = 'dict';
   const hw = dicTab === 'hw';
-  app.innerHTML = head('한자 사전', '모르는 한자를 써 보거나, 음과 뜻으로 찾아요') +
+  app.innerHTML = head('한자 사전', '모르는 한자를 써 보거나, 음과 뜻으로 찾아요') + starHint('찾기만 하면 별은 없어요 · 찾은 한자를 따라 쓰면 받아요') +
     `<div class="seg dtabs" role="tablist">${[['hw', '✍ 손으로 써서 찾기'], ['txt', '💬 음·뜻으로 찾기']].map(([k, v]) => `<button role="tab" aria-selected="${dicTab === k}" class="${dicTab === k ? 'on' : ''}" data-dtab="${k}">${v}</button>`).join('')}</div>
     ${hw ? `<div class="dic">
       <div class="dpad"><div class="wbox dbox"><canvas id="dcv" aria-label="한자를 쓰는 칸"></canvas></div>
@@ -4687,6 +4702,8 @@ function dict() {
       <div class="dres" id="dres"></div></div>`}`;
   if (hw) dicRedraw(); else dicPaintTxt();
 }
+// 화면마다 위쪽에 '별 받는 법' 한 줄
+const starHint = t => `<p class="shint"><span aria-hidden="true">⭐</span><span><b>별 받는 법</b> · ${t}</span></p>`;
 const dicGrid = cs => `<div class="dgrid">${cs.map((c, i) => `<button class="${i || dicTab !== 'hw' ? '' : 'best'}" data-dch="${c}" aria-label="${esc(H[c].hm)}"><span class="hj">${c}</span><small>${esc(H[c].hm)}</small></button>`).join('')}</div>`;
 function dicRedraw() {
   const cv = document.getElementById('dcv'); if (!cv) return;
