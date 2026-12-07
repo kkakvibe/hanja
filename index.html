@@ -656,6 +656,13 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 /* '이어서 풀기' 막대가 있을 때는 칸의 한 줄 설명을 숨겨 한 화면에 들어오게 */
 .home.has-cur .menu.m9 .tile:not(.hero) .ds{display:none}
 
+/* 카드 10장마다 받는 별 알림 (카드 위에 잠깐 떴다 사라짐, 누르면 바로 닫힘) */
+.ctoast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:200;display:grid;gap:8px;justify-items:center;width:min(92vw,520px);background:#fff;border:3px solid #E7A33E;border-radius:22px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:ctoast .3s ease-out}
+.ctoast-in{display:flex;gap:12px;align-items:center}
+.ctoast-in b{display:block;font-size:1.15rem}.ctoast-in span{color:var(--muted);font-weight:700}
+@keyframes ctoast{from{opacity:0;transform:translate(-50%,-12px)}}
+@media (prefers-reduced-motion:reduce){.ctoast{animation:none}}
+
 </style>
 </head>
 <body>
@@ -675,7 +682,7 @@ const HWDATA = {"一":{"strokes":["M 518 382 Q 572 385 623 389 Q 758 399 900 383
 </script>
 <script>
 "use strict";
-const APP_VERSION = 'v26.12.07.13.47';
+const APP_VERSION = 'v26.12.07.15.19';
 /* ===== 대한검정회 6급 선정한자 70자 (8급 30 + 7급 신출 20 + 6급 신출 20) =====
    [한자, 훈, 음, 등급, 총획, 분류]  — 훈음은 대한검정회 「신출한자 표제훈음」 기준 */
 const CHARS = [
@@ -4474,6 +4481,24 @@ function drawCard() {
   f.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 60) { f.dataset.swiped = '1'; dx < 0 ? moveCard(1) : moveCard(-1); } });
 }
 function moveCard(d) { const n = cardIdx + d; if (n < 0 || n >= cardList.length) return; cardIdx = n; cardFlip = false; drawCard(); }
+/* 카드 별: 오늘 처음 뒤집어 본 카드(한자·낱말 합쳐)가 10장 모일 때마다 별 1개, 하루 5개까지.
+   '알아요'를 누르는 것으로는 주지 않음 (눌러서 별만 모으지 않게) */
+const CARD_STAR_EVERY = 10, CARD_STAR_MAX = 5;
+function cardSeen(c) {
+  let r = S.cardSt;
+  if (!r || r.d !== todayStr() || !Array.isArray(r.seen)) r = S.cardSt = { d: todayStr(), seen: [], n: 0 };
+  const k = (isWordCard() ? 'w:' : '') + c;
+  if (r.n >= CARD_STAR_MAX || r.seen.includes(k)) return;
+  r.seen.push(k);
+  if (r.seen.length % CARD_STAR_EVERY) return save();
+  r.n++; addStars(1); const earned = takeStamps(); save();
+  earned ? SND.win() : SND.ok();
+  const t = document.createElement('div');
+  t.className = 'ctoast'; t.setAttribute('role', 'status');
+  t.innerHTML = `<div class="ctoast-in">${sealHTML('good', 'mid')}<div><b>카드 ${r.seen.length}장을 봤어요!</b><span>별 1개를 받았어요.${r.n >= CARD_STAR_MAX ? ' 오늘 카드 별은 다 받았어요.' : ` 다음 별까지 카드 ${CARD_STAR_EVERY}장.`}</span></div></div>${earned}`;
+  t.onclick = () => t.remove();
+  document.body.appendChild(t); setTimeout(() => t.remove(), earned ? 6000 : 3500);
+}
 function markCard(k) {
   const c = cardList[cardIdx];
   if (isWordCard()) (S.kw = S.kw || {})[c] = k; else S.known[c] = k;
@@ -5091,7 +5116,7 @@ function onTap(e) {
     case 'again': return startPractice(sess.kind);
     case 'retryLast': return startWrong(sess.lastWrong);
     case 'wrongGo': return startWrong(Object.values(S.wrong));
-    case 'flip': { const f = document.getElementById('flip'); if (f && f.dataset.swiped) { delete f.dataset.swiped; return; } cardFlip = !cardFlip; f.classList.toggle('on', cardFlip); if (cardFlip && S.set.speak) speak(cardSay()); return; }
+    case 'flip': { const f = document.getElementById('flip'); if (f && f.dataset.swiped) { delete f.dataset.swiped; return; } cardFlip = !cardFlip; f.classList.toggle('on', cardFlip); if (cardFlip) { if (S.set.speak) speak(cardSay()); cardSeen(cardList[cardIdx]); } return; }
     case 'sayCard': return speak(cardSay());
     case 'who': return go('who');
     case 'whoBack': return R.profiles.length > 1 ? who() : go('home');
