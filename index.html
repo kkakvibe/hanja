@@ -678,6 +678,13 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 .b-hm.long{font-size:1.35rem;line-height:1.5;max-width:560px}
 .outtag{display:inline-block;background:#EEF0F3;color:var(--ink);border-radius:999px;padding:2px 10px;margin-right:6px;font-weight:800}
 .dnote{margin:0;color:var(--muted);font-weight:600;font-size:.92rem}
+/* 시작 화면: 맨 아래 버전·만든이, 저절로 넘어가는 화면의 점 세 개 */
+.splash .sp-ver{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));text-align:center;font-size:.9rem;font-weight:600;opacity:.75;letter-spacing:.02em}
+.splash .sp-wait{display:flex;gap:8px;margin-top:4px}
+.splash .sp-wait i{width:11px;height:11px;border-radius:50%;background:#fff;opacity:.35;animation:spdot 0.9s infinite}
+.splash .sp-wait i:nth-child(2){animation-delay:.15s}.splash .sp-wait i:nth-child(3){animation-delay:.3s}
+@keyframes spdot{30%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.splash .sp-wait i{animation:none;opacity:.8}}
 
 </style>
 </head>
@@ -732,7 +739,7 @@ const DICTX = {"暇":["가","겨를 가"],"架":["가","시렁 가"],"賈":["가
 </script>
 <script>
 "use strict";
-const APP_VERSION = 'v26.12.08.20.47';
+const APP_VERSION = 'v26.12.09.23.19';
 /* ===== 대한검정회 6급 선정한자 70자 (8급 30 + 7급 신출 20 + 6급 신출 20) =====
    [한자, 훈, 음, 등급, 총획, 분류]  — 훈음은 대한검정회 「신출한자 표제훈음」 기준 */
 const CHARS = [
@@ -5279,21 +5286,28 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('visibilitychange', () => { tickLast = performance.now(); if (document.hidden) { if (view === 'quiz') persistCur(); hush(); } });
 go(R.profiles.length > 1 ? 'who' : 'home');
-/* 세로·가로 고정을 골라 두었으면 열 때 '시작하기' 화면을 먼저 보여 줌.
-   브라우저는 화면을 한 번 눌러야 전체 화면을 허락하므로, 이 화면을 누르는 순간 전체 화면과 방향 고정이 함께 됨 */
+/* 열 때마다 시작 화면(오늘의 한자 · 앱 이름 · 맨 아래 버전과 만든이)을 보여 줌.
+   - 브라우저에서 세로·가로 고정을 골라 두었으면 '시작하기'를 눌러야 넘어감: 브라우저는 화면을 한 번 눌러야
+     전체 화면을 허락하므로, 이 화면을 누르는 순간 전체 화면과 방향 고정이 함께 됨
+   - 그 밖에는(설치한 앱, 브라우저 '자동') 1초 뒤 저절로 넘어가고, 누르면 바로 넘어감 */
 (function startSplash() {
-  if (openMode() === 'app') { if (orientOf() !== 'auto') applyOrient(true).then(() => refreshHomebar()); return; }
-  if (orientOf() === 'auto' || document.fullscreenElement) return;
+  const app1 = openMode() === 'app';
+  if (app1 && orientOf() !== 'auto') applyOrient(true).then(() => refreshHomebar());
+  const tap = !app1 && orientOf() !== 'auto' && !document.fullscreenElement;
   const el = document.createElement('div');
-  el.className = 'splash'; el.setAttribute('role', 'button'); el.tabIndex = 0;
-  el.setAttribute('aria-label', '시작하기');
+  el.className = 'splash' + (tap ? '' : ' auto');
   const tc = todayChar();
-  el.innerHTML = `<div class="sp-in"><div class="wbox sp-box"><span class="hj">${tc}</span></div><span class="sp-hm">오늘의 한자 · ${esc(H[tc].hm)}</span><h1>한자랑 놀자!</h1><span class="sp-go">시작하기</span><small>누르면 전체 화면으로 열리고 ${ORIENT_NAME[orientOf()]}돼요</small></div>`;
-  const go1 = () => { el.remove(); refreshHomebar(); };   // 전체 화면·고정은 문서의 누르기 감시(applyOrient)가 이 누름으로 처리함
+  el.innerHTML = `<div class="sp-in"><div class="wbox sp-box"><span class="hj">${tc}</span></div><span class="sp-hm">오늘의 한자 · ${esc(H[tc].hm)}</span><h1>한자랑 놀자!</h1>${tap
+    ? `<span class="sp-go">시작하기</span><small>누르면 전체 화면으로 열리고 ${ORIENT_NAME[orientOf()]}돼요</small>`
+    : '<span class="sp-wait" aria-hidden="true"><i></i><i></i><i></i></span>'}</div><div class="sp-ver">${APP_VERSION} · 만든이 kkakvibe</div>`;
+  const go1 = () => { if (!el.isConnected) return; el.remove(); refreshHomebar(); };   // 전체 화면·고정은 문서의 누르기 감시(applyOrient)가 이 누름으로 처리함
   el.addEventListener('click', go1);
-  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } });
   document.body.appendChild(el);
-  setTimeout(() => focusQuiet(el), 0);
+  if (tap) {
+    el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', '시작하기');
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } });
+    setTimeout(() => focusQuiet(el), 0);
+  } else { el.setAttribute('aria-hidden', 'true'); setTimeout(go1, 1000); }   // 잠깐 보이는 화면이라 화면 읽기 프로그램에는 숨김
 })();
 </script>
 </body>
