@@ -1,0 +1,26 @@
+// 한자랑 놀자 오프라인 저장 장치
+// 처음 열 때 파일을 기기에 저장해 두고, 다음부터는 저장해 둔 것으로 바로 엶.
+// 새 버전은 이 파일(sw.js)이 바뀌면 통째로 받아 두고, 화면의 '새 버전이 있어요 [바꾸기]'를 누르거나 앱을 완전히 닫았다 열 때 바뀜.
+// 그래서 index.html·friends만 올리고 sw.js를 빼면 새 버전으로 바뀌지 않음.
+const V = 'hanja-app-v26.12.24.09.17';
+const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-48.png'];
+// 캐릭터 그림: 몇 장이 빠져 있어도 앱은 열리도록 따로 저장함
+const PICS = ['./snd/start.wav'].concat('tiger rabbit bear cat dog mouse ox dragon snake horse sheep monkey chicken pig frog dino penguin turtle'.split(' ').flatMap(f => [1, 2, 3, 4, 5].map(n => `./friends/${f}-${n}.webp`)));
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(u => new Request(u, { cache: 'reload' }))).then(() => Promise.allSettled(PICS.map(u => c.add(new Request(u, { cache: 'reload' })))))));
+});
+self.addEventListener('message', e => {
+  // 'skip': [바꾸기]를 누름. 'same:버전': 열려 있는 화면이 이미 이 버전
+  if (e.data === 'skip' || e.data === 'same:' + V.replace('hanja-app-', '')) self.skipWaiting();
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => (k==='hanja-app'||k.startsWith('hanja-app-v')) && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  e.respondWith(caches.open(V).then(c => c.match(req, { ignoreSearch: true }).then(hit => {
+    if (hit) return hit;
+    return fetch(req).then(res => { if (res && res.ok) c.put(req, res.clone()); return res; }).catch(err => { if (req.mode === 'navigate') return c.match('./index.html'); throw err; });
+  })));
+});
