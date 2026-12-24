@@ -1151,7 +1151,10 @@ body.res-on #app:not(.resbk) .rpMarks summary{min-height:calc(46*var(--r));paddi
 body.res-on #app:not(.resbk) .rpActions{position:sticky;bottom:calc(-8*var(--r));padding-bottom:4px;z-index:2;display:flex;flex-direction:row;gap:calc(10*var(--r));background:#fff}
 body.res-on #app:not(.resbk) .rpActions button{flex:1 1 0;width:auto;min-width:0;height:auto;min-height:calc(56*var(--r));margin:0 0 4px;padding:4px;border:2px solid #0002;border-radius:calc(16*var(--r));background:#fff;color:var(--D);box-shadow:0 3px 0 #0001;font-weight:800;font-size:calc(19*var(--r))}
 body.res-on #app:not(.resbk) .rpActions button:last-child{background:var(--A);border-color:var(--A);color:#fff;box-shadow:0 3px 0 var(--D)}
-body.res-on #app:not(.resbk) .rpBack{align-self:center;min-height:44px;padding:0 18px;border:0;background:none;box-shadow:none;color:var(--A);font-weight:800;font-size:calc(16.500*var(--r))}
+/* 돌아가기 버튼: 아래 한 줄을 다 쓰고, 낮은 화면에서는 옆에 나란히 */
+body.res-on #app:not(.resbk) .rpActions{flex-wrap:wrap;row-gap:calc(4*var(--r))}
+body.res-on #app:not(.resbk) .rpActions .rpBack{flex:1 0 100%;order:3;min-height:max(46px,calc(50*var(--r)));border-color:var(--A);font-size:calc(18*var(--r));word-break:keep-all}
+@media(max-height:500px){body.res-on #app:not(.resbk) .rpActions .rpBack{flex:1.3 1 0;order:0}}
 body.res-on #app:not(.resbk) .saybtn{position:absolute;right:calc(14*var(--r));top:calc(14*var(--r));width:calc(48*var(--r));height:calc(48*var(--r));z-index:1}
 @media(max-width:480px){body.res-on #app:not(.resbk) .resultPlus{padding:14px 14px 4px;border-radius:24px}body.res-on #app:not(.resbk) .nzwl{flex-wrap:nowrap;gap:6px;padding:0 10px;font-size:14px}body.res-on #app:not(.resbk) .rpActions button{font-size:17px}}
 @media(max-height:500px){body.res-on #app:not(.resbk) .rpHero{flex-direction:row;gap:18px}body.res-on #app:not(.resbk) .rpSpeech{text-align:left}body.res-on #app:not(.resbk) .rpScore{justify-content:flex-start}body.res-on #app:not(.resbk) .resultPlus{padding-block:10px 2px;gap:7px}}
@@ -1369,7 +1372,7 @@ const DICTX = {"暇":["가","겨를 가"],"架":["가","시렁 가"],"賈":["가
 </script>
 <script>
 "use strict";
-const APP_VERSION = 'v26.12.24.09.17';
+const APP_VERSION = 'v26.12.24.13.36';
 /* ===== 그림 문제(8급·7급) 그림: 이 앱에서 새로 그린 것. 한자 → [그림 설명, SVG 안쪽] ===== */
 const PICS = (() => {
   const K = 'stroke="#2b2620" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
@@ -5730,8 +5733,7 @@ function resultPage(o){
  ${o.rows?`<details class="rpMarks"><summary>유형별 점수</summary><div class="rprows">${o.rows}</div></details>`:''}
  ${left?`<details class="rpMarks"><summary>틀린 문제 풀이 ${left}개</summary><div>${bad.map(i=>wrongItem(s.qs[i],s.ans[i],`${i+1}번 · ${s.qs[i].sec}`)).join('')}</div></details>`:''}
  ${wallet()}${giftRow(o.earned)}
- <div class="rpActions">${left?`<button data-act="retryLast">${left}문제 연습하기</button>`:exam||s.mode!=='prac'?'<button data-back data-go="home">한자 놀이로</button>':'<button data-back data-go="practiceList">유형 고르기</button>'}${again}</div>
- ${left?`<button class="rpBack" data-back data-go="${exam||s.mode!=='prac'?'home':'practiceList'}">${exam||s.mode!=='prac'?'한자 놀이로':'유형 고르기'}</button>`:''}</main>`+tabbar(exam?'examList':'home');
+ <div class="rpActions"><button class="rpBack" data-back data-go="${exam||s.mode!=='prac'?'home':'practiceList'}">‹ ${exam||s.mode!=='prac'?'한자 놀이로':'유형 고르기로'} 돌아가기</button>${left?`<button data-act="retryLast">${left}문제 연습하기</button>`:''}${again}</div></main>`+tabbar(exam?'examList':'home');
  scrollTo(0,0);
 }
 
