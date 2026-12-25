@@ -747,6 +747,26 @@ html body header.hometop .chip.inst:not([hidden]){padding:0 4px}
 }
 @media(min-width:600px){html body .hd{zoom:var(--nz-inverse,1);width:auto;align-self:stretch}}
 
+
+/* 출처와 사용 조건 화면: 아홉 앱이 같은 것을 써요 (tools/credit) */
+.crv,.crb{--c:#1F5AA6;--d:#163F78;--p:#E2EBF8;--crc:#1F5AA6;--crd:#163F78}
+.crv{position:fixed;left:0;right:0;z-index:40;overflow:auto;overscroll-behavior:contain;background:#E8EEF5;color:#26303a;line-height:1.5;word-break:keep-all}
+.crv *{box-sizing:border-box;font-family:inherit}
+.crw{display:flex;flex-direction:column;gap:14px;max-width:1180px;margin:0 auto;padding:16px 20px 28px}
+.crh{display:flex;align-items:center;gap:16px}.crh h2{margin:0;font-size:25px;line-height:1.25;letter-spacing:-.03em;outline:none}.crh span{margin-left:auto;font-size:15px;color:#5d6671}
+.crh button{font-weight:800;font-size:17px;line-height:1.2;border:2px solid var(--c);color:var(--d);background:#fff;border-radius:99px;padding:11px 18px 11px 14px;min-height:44px;white-space:nowrap}
+.crt{display:flex;gap:8px}.crt button{flex:1;text-align:center;background:#fff;color:#26303a;border:2px solid #d9dfe5;border-radius:14px;padding:11px 4px;min-height:46px;font-size:17px;font-weight:800;line-height:1.2}.crt .on{background:var(--c);border-color:var(--c);color:#fff}
+.crl{background:#fff;border:2px solid #dfe4e8;border-radius:20px;padding:4px 20px}
+.crr{display:grid;grid-template-columns:210px 1fr auto;gap:4px 18px;align-items:center;padding:13px 0;border-top:1px solid #e8ecef}.crr:first-child{border:0}
+.crr b{font-size:18px;line-height:1.4}.crr p{margin:0;font-size:16px;line-height:1.5;color:#46515c;overflow-wrap:anywhere}.crr p b{color:#26303a}
+.crr em,.crr button{font-style:normal;font-weight:800;font-size:14.5px;line-height:1.25;color:var(--d);background:var(--p);border:0;border-radius:9px;padding:7px 11px;white-space:nowrap;justify-self:end}.crr button{min-height:44px;padding:7px 15px}
+.crr a{color:var(--d);font-weight:800;white-space:nowrap;padding:6px 2px;text-underline-offset:3px}
+.crr.im{grid-template-columns:74px 1fr auto}.crr img{width:74px;height:56px;object-fit:cover;border-radius:10px;background:#eef1f4}
+.crn{margin:0;font-size:15px;line-height:1.55;color:#5d6671}
+.crx{margin:0;background:#fff;border:2px solid #dfe4e8;border-radius:20px;padding:18px 22px;font-size:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;user-select:text;-webkit-user-select:text}
+.crb{font-family:inherit;font-weight:800;font-size:16px;line-height:1.2;border:2px solid var(--crc,#5b6470);background:#fff;color:var(--crd,#26303a);border-radius:14px;padding:12px 18px;min-height:46px;margin-left:auto;white-space:nowrap}
+@media(max-width:600px){.crw{padding:12px 12px 20px;gap:10px}.crh{gap:10px}.crh button{font-size:15px;padding:10px 14px 10px 11px}.crh h2{font-size:20px}.crh span{display:none}.crt{gap:5px}.crt button{font-size:14px;padding:10px 0;border-radius:12px;letter-spacing:-.03em}.crl{padding:2px 14px}.crr{grid-template-columns:1fr;padding:11px 0}.crr p{font-size:14.5px}.crr b{font-size:16px}.crr em,.crr button{font-size:12.5px;padding:4px 8px;justify-self:start}.crr button{padding:4px 14px}.crr.tx{grid-template-columns:1fr auto}.crr.tx button{grid-area:1/2/3/3}.crr.im{grid-template-columns:62px 1fr}.crr.im img{width:62px;height:50px;grid-row:1/3}.crr.im em{grid-column:2}.crx{font-size:13.5px;padding:14px}}
+/* 출처 끝 */
 </style>
 <style>#app{max-width:1500px;padding-top:max(4px,env(safe-area-inset-top))}
 html body nav.tabbar{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:auto;box-shadow:0 -8px var(--bg)}
@@ -1377,7 +1397,7 @@ const DICTX = {"暇":["가","겨를 가"],"架":["가","시렁 가"],"賈":["가
 </script>
 <script>
 "use strict";
-const APP_VERSION = 'v26.12.25.21.52';
+const APP_VERSION = 'v26.12.25.22.24';
 /* ===== 그림 문제(8급·7급) 그림: 이 앱에서 새로 그린 것. 한자 → [그림 설명, SVG 안쪽] ===== */
 const PICS = (() => {
   const K = 'stroke="#2b2620" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
@@ -7046,7 +7066,7 @@ function prefPageHTML(nm){
  prow('모의고사 40분 시간 재기',onoff('timer'),'화면을 끄거나 쉬는 동안에는 시계가 멈춰요')+prow('답을 고르면 바로 다음 문제로',onoff('auto'),'잘못 누르는 일이 잦다면 꺼 주세요')+
  prow("한자 카드 '아무거나' 장수",num('rc',RAND_CARDS,randCardsN(),'장'))+prow("따라 쓰기 '아무거나' 글자 수",num('rt',RAND_TRACE,randTraceN(),'자')),
  prow('버전',`<b>${APP_VERSION} · 제작 KKAKVIBE</b>`)+prow('화면 크기',`<b>${innerWidth} × ${innerHeight}</b>`)+prow('기록이 있는 곳','','이 기기 안에만 저장돼요')+
- prow('출처','','급수별 한자와 뜻·음: 대한검정회 선정한자 1,000자 · 문제: 대한검정회 시험의 유형과 문항 구성을 따라 새로 만들었어요. 기출문제 원문은 싣지 않았어요 · 옛 글자 그림: 위키미디어 공용 Ancient Chinese characters (퍼블릭 도메인) · 만들어진 까닭: Dong Chinese 한자 사전 등을 참고해 새로 썼어요 · 획순: Make Me a Hanzi (Arphic Public License), Hanzi Writer (MIT) · 급수 밖 한자의 뜻과 음: libhangul 한자 자료 (BSD, © Choe Hwanjin) · 낱말 뜻과 예문: 새로 썼어요 · 목소리: 이 기기의 한국어 음성')+
+ prow('출처','<button class="crb" data-cr>출처와 사용 조건 ›</button>','한자 자료, 획순, 옛 글자 그림')+
   prow(`${lv.name} 시험`,'',`선정 한자 ${comp} · ${lv.q}문항, 모두 4지 선다형 · 40분 · 문항당 ${lv.pt}점, 70점(${lv.need}문항) 이상이면 합격이에요. 현장시험 기준이라 온라인 시험은 시간이 달라요. 시험 날짜와 접수, 기출문제는 대한검정회 누리집(www.hanja.ne.kr)에 있어요. 이 앱은 대한검정회의 공식 앱이 아니에요`)+
   prow('획 세기','',`총획은 우리나라 자전처럼 艹(초두머리)·辶(책받침)을 4획, 阝을 3획으로 세요. 右·有·布·希는 우리나라 획순에 맞춰 고쳤고, 글자꼴이 다른 ${NO_TRACE.length}자는 따라 쓰기에서 뺐어요`)];
  return `<div class="prefs"><aside>${PREFS.map((x,i)=>`<button data-hx="pref" data-i="${i}" aria-pressed="${prefPage===i}"><small>0${i+1}</small>${x}</button>`).join('')}</aside><section>${pages.map((x,i)=>`<div class="r-box ${i===prefPage?'chosen':''}" data-group="${i}"><h3>${PREFS[i]}</h3>${x}</div>`).join('')}</section></div>`;
@@ -7083,7 +7103,40 @@ if(window.CloseWatcher){
   addEventListener('click',nzArm,true);
   addEventListener('popstate',()=>{nzArm();goBack()});
 }
-function goBack(){
+/* ---------- 출처와 사용 조건 화면: 아홉 앱이 같은 것을 써요 (tools/credit) ----------
+   줄 = [이름, 만든 곳, 조건, 원본 주소, 그림]. 사용 조건 글은 licenses/ 에 있고 인터넷 없이도 열려요 */
+const CR = (() => {
+  let v = null, tab = 0, txt = null, from = null;
+  const h = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const seen = e => { const r = e && e.getBoundingClientRect(); return r && r.height ? r : null; };
+  const place = () => { // 머리줄과 아래 탭 사이에 놓아요
+    const a = seen(document.querySelector('header.sh,header.top')), b = seen(document.querySelector('nav.stab,nav.tabbar,nav.tabs'));
+    v.style.top = Math.max(0, a ? a.bottom : 0) + 'px'; v.style.bottom = (b && b.top > innerHeight / 2 ? Math.max(0, innerHeight - b.top) : 0) + 'px';
+  };
+  const row = ([n, who, lic, url, img]) => { const w = h(who) + (url ? ` <a href="${h(url)}" target="_blank" rel="noopener">원본 ›</a>` : '');
+    return img ? `<div class="crr im"><img src="${h(img)}" alt="" loading="lazy" draggable="false"><p><b>${h(n)}</b><br>${w}</p><em>${h(lic)}</em></div>` : `<div class="crr"><b>${h(n)}</b><p>${w}</p>${lic ? `<em>${h(lic)}</em>` : '<i></i>'}</div>`; };
+  const draw = () => {
+    const T = CREDIT.tabs, [name, rows, note] = T[tab];
+    v.innerHTML = `<div class="crw"><div class="crh"><button type="button" data-crb>‹ ${txt ? '사용 조건 글' : '앱 정보'}</button><h2 tabindex="-1">${txt ? h(txt[0]) : '출처와 사용 조건'}</h2><span>${h(CREDIT.app)}</span></div>`
+      + (txt ? `<pre class="crx">${h(txt[1])}</pre>` : (T.length > 1 ? `<div class="crt">${T.map((t, i) => `<button type="button" class="${i === tab ? 'on' : ''}" aria-pressed="${i === tab}" data-crt="${i}">${h(t[0])}</button>`).join('')}</div>` : '')
+      + `<div class="crl">${name === '사용 조건 글' ? rows.map(([n, who], i) => `<div class="crr tx"><b>${h(n)}</b><p>${h(who)}</p><button type="button" data-crx="${i}">글 보기 ›</button></div>`).join('') : rows.map(row).join('')}</div>` + (note ? `<p class="crn">${h(note)}</p>` : '')) + '</div>';
+    v.scrollTop = 0; v.querySelector('h2').focus({ preventScroll: true });
+  };
+  const close = () => { if (!v) return; v.remove(); v = null; txt = null; document.removeEventListener('click', out, true); removeEventListener('resize', place); if (from && from.isConnected) from.focus(); };
+  const out = e => { if (!v.contains(e.target)) close(); }; // 머리줄이나 아래 탭을 누르면 닫혀요
+  const back = () => { if (!v) return false; if (txt) { txt = null; draw(); } else close(); return true; };
+  const open = b => { if (v) return; from = b; tab = 0; txt = null; v = document.createElement('div'); v.className = 'crv'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', '출처와 사용 조건');
+    v.addEventListener('click', async e => { e.stopPropagation(); const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+      if ('crb' in d) back(); else if (d.crt) { tab = +d.crt; draw(); } else if (d.crx) { const [n, , f] = CREDIT.tabs[tab][1][d.crx]; let s;
+        try { const r = await fetch('licenses/' + f); if (!r.ok) throw 0; s = (await r.text()).replace(/\r/g, '').replace(/([^\n]{45,})\n(?=[^\s\-\d(*•=])/g, '$1 '); } catch (err) { s = '글을 불러오지 못했어요. 인터넷에 연결한 뒤 다시 눌러 주세요.'; }
+        if (v) { txt = [n, s]; draw(); } } });
+    document.body.append(v); place(); draw(); document.addEventListener('click', out, true); addEventListener('resize', place); };
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-cr]'); if (b) open(b); });
+  return { back };
+})();
+const CREDIT = {"app":"한자랑 놀자!","tabs":[["자료와 그림",[["급수별 한자, 뜻과 음","대한검정회 선정한자 1,000자와 대표 훈음","참고"],["문제","대한검정회 시험의 유형과 문항 구성을 따라 새로 만들었어요. 기출문제 원문은 싣지 않았어요","직접 만듦"],["획순","Make Me a Hanzi, hanzi-writer-data · © Arphic Technology · 右·有·布·希는 우리나라 획순으로 바꿨어요","Arphic Public License","https://github.com/skishore/makemeahanzi"],["획순 보여 주기","Hanzi Writer · © David Chanin","MIT","https://github.com/chanind/hanzi-writer"],["급수 밖 한자의 뜻과 음","libhangul 한자 자료 · © Choe Hwanjin","BSD","https://github.com/libhangul/libhangul"],["옛 글자 그림","위키미디어 공용 Ancient Chinese characters","퍼블릭 도메인","https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters_project"],["만들어진 까닭","Dong Chinese 한자 사전 등을 참고해 새로 썼어요","참고"],["낱말 뜻과 예문","새로 썼어요","직접 만듦"],["목소리","이 기기에 들어 있는 한국어 음성을 써요. 앱에 소리 파일은 없어요","기기 기능"],["캐릭터, 앱 아이콘, 효과음","인공지능 도구로 만든 그림과 소리의 사용 조건을 확인하고 있어요","확인 중"]],"이 앱은 대한검정회의 공식 앱이 아니에요."],["사용 조건 글",[["Arphic Public License","획순 자료","ARPHICPL.TXT"],["MIT","Hanzi Writer","HANZI-WRITER-LICENSE.txt"],["BSD","libhangul 한자 자료","LIBHANGUL-HANJA-LICENSE.txt"]],"만든 곳이 쓴 글이라 거의 영어예요. 인터넷 없이도 볼 수 있어요."]]};
+/* 출처 화면 끝 */
+function goBack(){ if (CR.back()) return;
   if(document.querySelector('.splash'))return;
   const g=[...document.querySelectorAll('.giftDialog')].pop();
   if(g){(g.shadowRoot?g.shadowRoot.querySelector('#next'):g.querySelector('.giftOK')).click();return}
