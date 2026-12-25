@@ -290,6 +290,11 @@ details.wq summary .mine{color:var(--red);white-space:nowrap}
 .face{position:absolute;inset:0;background:#fff;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px;text-align:center;overflow:auto}
 .face.back{transform:rotateY(180deg)}
 .face .wbox.big{width:min(62vw,300px)}.face .wbox.big>.hj{font-size:min(46vw,220px)}
+.ogr{display:flex;justify-content:center;align-items:flex-start}.ogr figure{margin:0;display:grid;justify-items:center;gap:4px;position:relative}.ogr figure+figure{margin-left:var(--gp)}.ogr figure+figure::before{content:"→";position:absolute;left:calc(-1*var(--gp));width:var(--gp);top:calc(var(--og)/2);transform:translateY(-50%);text-align:center;color:var(--blue);font-size:calc(28*var(--cu))}.ogr{--og:min(calc(140*var(--cu)),21vw,22vh);--gp:min(calc(44*var(--cu)),7vw)}.ogp{width:var(--og);height:var(--og);border-radius:18px;border:2px solid var(--line);background:#fff;overflow:hidden;display:grid;place-items:center}.ogp svg{width:100%;height:100%}.ogp img{width:78%;height:78%;object-fit:contain}.ogp .hj{font-size:calc(var(--og)*.76);line-height:1}.ogr figcaption{font-size:calc(15*var(--cu));color:var(--muted);font-weight:700}.b-why{background:#fff7dd;border-radius:14px;padding:8px 16px;font-size:calc(19*var(--cu));line-height:1.45;word-break:keep-all;max-width:34em}.face.hasog{gap:min(10px,1.4vh);justify-content:safe center}
+@media(max-width:480px) and (max-height:760px){.face.hasog{padding:14px;gap:6px}.hasog .b-hm{font-size:1.8rem}.hasog .b-why{font-size:16px;padding:6px 12px;line-height:1.4}.hasog .b-ex{font-size:.95rem;padding:8px 12px}.hasog .b-ex>div:nth-child(2){display:none}}
+@media(max-height:480px){.hasog .b-ex>div:nth-child(2){display:none}.face.hasog{padding:10px}.hasog .b-ex{padding:6px 12px}}
+@media(max-width:480px){.seg5 button{padding-inline:2px!important;min-width:0}.seg5 button b{font-size:.84rem!important;white-space:normal!important;word-break:keep-all;line-height:1.2}}
+.mdots{display:inline-flex;gap:4px;vertical-align:middle}.mdots i{width:9px;height:9px;border-radius:50%;border:2px solid var(--blue);box-sizing:border-box}.mdots i.o{background:var(--blue)}.memr .mdots i{border-color:#fff;width:12px;height:12px}.memr .mdots i.o{background:#fff}
 .face .hint{color:var(--muted);font-weight:700}
 .b-hm{font-size:2.6rem;font-weight:900;letter-spacing:-.02em;line-height:1.2}
 .b-meta{color:var(--muted);font-weight:700}
@@ -1372,7 +1377,7 @@ const DICTX = {"暇":["가","겨를 가"],"架":["가","시렁 가"],"賈":["가
 </script>
 <script>
 "use strict";
-const APP_VERSION = 'v26.12.25.11.49';
+const APP_VERSION = 'v26.12.25.12.34';
 /* ===== 그림 문제(8급·7급) 그림: 이 앱에서 새로 그린 것. 한자 → [그림 설명, SVG 안쪽] ===== */
 const PICS = (() => {
   const K = 'stroke="#2b2620" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
@@ -5246,7 +5251,7 @@ const pkey = id => id === 'main' ? KEY : KEY + '-' + id;
 const DEFAULT_NAME = '샛별';
 const nameOf = (name, id) => name || (id === 'main' ? DEFAULT_NAME : '친구');
 function defaults() {
-  return { name: '', avatar: 'dog', stars: 0, stamps: [], best: {}, hist: [], wrong: {}, known: {}, kw: {}, cs: {}, ts: {},
+  return { name: '', avatar: 'dog', stars: 0, stamps: [], best: {}, hist: [], wrong: {}, known: {}, mem: {}, kw: {}, cs: {}, ts: {},
     set: { timer: true, sound: true, taps:true, celebrate:true, intro:true, tspd:1, lessMotion:false, speak: false, vhigh: true, vname: '', rate: 40, auto: true, randCards: 10, randTrace: 5, tlOn: true, tlMin: 30, tlMode: 'rest' }, cur: null, doneIds: [], traced: {}, bank: 0, bankV: 1, level: '6', badges: {}, bc: {}, days: {} };
 }
 /* 저장: 브라우저 저장소에 못 쓰면 임시 저장(memStore)에 두고, 읽을 때도 임시 저장을 먼저 봄.
@@ -5718,7 +5723,7 @@ function giftRow(earned){
 }
 function resultPage(o){
  const s=sess,n=s.qs.length,bad=s.qs.map((q,i)=>i).filter(i=>s.ans[i]!==s.qs[i].ans);s.lastWrong=bad.map(i=>s.qs[i]);
- const exam=o.score!=null,left=n-o.c,again=exam?'<button data-go="examList">새 모의고사 풀기</button>':s.mode==='prac'&&s.kind!=='weak'?'<button data-act="again">한 판 더</button>':'<button data-go="wrongNote">오답 노트로</button>';
+ const exam=o.score!=null,left=n-o.c,mem=s.kind==='mem',again=mem?(memDue().length?`<button data-act="memGo">남은 ${memDue().length}자 만나기</button>`:''):exam?'<button data-go="examList">새 모의고사 풀기</button>':s.mode==='prac'&&s.kind!=='weak'?'<button data-act="again">한 판 더</button>':'<button data-go="wrongNote">오답 노트로</button>';
  const words=[...new Map(bad.map(i=>wrongWord(s.qs[i])).filter(Boolean).map(w=>[w[0],w])).values()].slice(0,3);
  const seal=exam?`<div class="seal ${o.pass?'pass':''}"><span><span class="num">${o.score}</span><span class="word">${o.pass?'합격':'점'}</span></span></div>`:'';
  const goal=exam?(o.pass?'합격 점수를 넘었어!':`${o.need-o.c}문제만 더 맞히면 합격!`):left?'한 판 완료!':'모두 맞혔어!';
@@ -5727,7 +5732,7 @@ function resultPage(o){
  ${o.rows?`<details class="rpMarks"><summary>유형별 점수</summary><div class="rprows">${o.rows}</div></details>`:''}
  ${left?`<details class="rpMarks"><summary>틀린 문제 풀이 ${left}개</summary><div>${bad.map(i=>wrongItem(s.qs[i],s.ans[i],`${i+1}번 · ${s.qs[i].sec}`)).join('')}</div></details>`:''}
  ${wallet()}${giftRow(o.earned)}
- <div class="rpActions"><button class="rpBack" data-back data-go="${exam||s.mode!=='prac'?'home':'practiceList'}">‹ ${exam||s.mode!=='prac'?'한자 놀이로':'유형 고르기로'} 돌아가기</button>${left?`<button data-act="retryLast">${left}문제 연습하기</button>`:''}${again}</div></main>`+tabbar(exam?'examList':'home');
+ <div class="rpActions"><button class="rpBack" data-back data-go="${exam||s.mode!=='prac'?'home':mem?'cards':'practiceList'}">‹ ${exam||s.mode!=='prac'?'한자 놀이로':mem?'한자 카드로':'유형 고르기로'} 돌아가기</button>${left?`<button data-act="retryLast">${left}문제 연습하기</button>`:''}${again}</div></main>`+tabbar(exam?'examList':'home');
  scrollTo(0,0);
 }
 
@@ -5923,8 +5928,8 @@ function todayChar() {
 /* 다음 글자: 지금 글자 다음부터 차례로, 한자 카드에서 '알아요'로 표시한 글자는 건너뜀 (다 외웠으면 전부에서) */
 function nextTodayChar() {
   const pool = E.NEW, n = pool.length, cur = pool.indexOf(todayChar());
-  const unknown = pool.filter(c => !S.known[c]);
-  const ok = c => c !== pool[cur] && (unknown.length <= 1 || !S.known[c]);
+  const unknown = pool.filter(c => !S.known[c] && !memOf()[c]);
+  const ok = c => c !== pool[cur] && (unknown.length <= 1 || unknown.includes(c));
   for (let k = 1; k <= n; k++) { const c = pool[(cur + k) % n]; if (ok(c)) return c; }
   return pool[(cur + 1) % n];
 }
@@ -5934,7 +5939,7 @@ function homeTiles(best, known, wrongN) {
   const tr = S.traced || {}, tl = traceable(), traced = tl.filter(c => tr[c]).length, hj = c => `<span class="hj">${c}</span>`;
   return [
     { go: 'examList', hero: true, icon: hj('百'), title: '실전 모의고사', desc: `${E.LV.name} · 시험처럼 ${E.LV.q}문제를 40분 동안`, status: best ? `최고 ${best}점` : '첫 도전을 기다려요' },
-    { go: 'cards', icon: hj('目'), title: '한자 카드', desc: '뜻과 음 외우기', status: `${known} / ${E.ALL.length}자 외움` },
+    { go: 'cards', icon: hj('目'), title: '한자 카드', desc: '뜻과 음 외우기', status: memDue().length ? `오늘 다시 만날 한자 ${memDue().length}자` : `${known} / ${E.ALL.length}자 외움` },
     { go: 'words', icon: hj('文'), title: '낱말 카드', desc: '한자 낱말 읽고 뜻 알기', status: `${E.WL.filter(w => (S.kw || {})[w.w]).length} / ${E.WL.length}개 외움` },
     { go: 'trace', icon: hj('手'), title: '따라 쓰기', desc: '한 획씩 바르게 쓰기', status: `${traced} / ${tl.length}자 써 봄` },
     { go: 'dict', icon: hj('字'), title: '한자 사전', desc: '써서 찾기 · 음과 뜻으로 찾기', status: '모르는 한자 찾기' },
@@ -6108,11 +6113,11 @@ function renderQ() {
   }).join('');
   const bottom = exam
     ? `<footer class="qnav"><button class="btn" data-act="prev" ${s.idx === 0 ? 'disabled' : ''}>‹ 이전</button><button class="btn mid" data-act="sheet">답안지 (${done}/${n})</button>${s.idx < n - 1 ? `<button class="btn primary" data-act="next">다음 ›</button>` : `<button class="btn red" data-act="submitAsk">제출하기</button>`}</footer>`
-    : graded ? `<footer class="fb ${ok ? 'ok' : 'no'}"><div class="fb-head">${ok ? (s.justStamp ? '딩동댕! 별이 다 모여서 도장을 받았어요' : '딩동댕! 맞았어요 · 별 +1') : `아쉬워요. 정답은 ${CIRC[q.ans]}번이에요`}</div><div class="fb-exp">${rich(q.exp)}</div><button class="btn ${ok ? 'primary' : 'red'}" data-act="next" id="nextBtn">${s.idx < n - 1 ? '다음 문제' : '결과 보기'}</button></footer>` : '';
+    : graded ? `<footer class="fb ${ok ? 'ok' : 'no'}"><div class="fb-head">${ok ? (s.justStamp ? '딩동댕! 별이 다 모여서 도장을 받았어요' : '딩동댕! 맞았어요 · 별 +1' + (s.kind === 'mem' ? (S.known[q.chars[0]] ? ' · 외움 완성!' : ` · 외움 칸 ${memOf()[q.chars[0]].n} / 3`) : '')) : `아쉬워요. 정답은 ${CIRC[q.ans]}번이에요`}</div><div class="fb-exp">${rich(q.exp)}</div><button class="btn ${ok ? 'primary' : 'red'}" data-act="next" id="nextBtn">${s.idx < n - 1 ? '다음 문제' : '결과 보기'}</button></footer>` : '';
   app.innerHTML = `
   <div class="quiz">
     <header class="qbar">
-      <button class="nzb" data-back data-act="quit">${s.mode==='exam'?'한자 놀이':s.kind==='weak'?'오답 노트':'유형 고르기'}</button>
+      <button class="nzb" data-back data-act="quit">${s.mode==='exam'?'한자 놀이':s.kind==='weak'?'오답 노트':s.kind==='mem'?'한자 카드':'유형 고르기'}</button>
       <div class="qtitle">${esc(s.title)}</div>
       <div class="qprog"><b>${s.idx + 1}</b> / ${n}</div>
       ${exam && S.set.timer ? `<div class="qtime ${s.remain <= 300 ? 'low' : ''}" id="qtime">⏱ ${fmt(s.remain)}</div>` : ''}
@@ -6146,7 +6151,7 @@ function choose(i) {
   if (s.ans[s.idx] != null) return;
   s.ans[s.idx] = i; hush(); s.justStamp = false;
   const ok = i === q.ans;
-  record(q, ok);
+  record(q, ok); if (s.kind === 'mem') memAnswer(q.chars[0], ok);
   flashFace(ok);if (ok) { SND.ok(); s.justStamp = addStars(1) > 0; if (s.mode === 'wrong') { delete S.wrong[q.key]; bump('fix'); if (!Object.keys(S.wrong).length) bump('clear'); } }
   else { SND.no(); addWrong(q); }
   save(); renderQ();
@@ -6279,7 +6284,7 @@ function randBar(act, title, desc) {
 }
 let randCard = null, lastRandCards = [];   // { list: 뽑은 한자, res: { 한자: 알아요 true / 다시 볼래요 false } }
 function startRandCards(set) {
-  const list = set || pickRand(cardFilter(cardTab), randCardsN(), c => !!S.known[c], lastRandCards);
+  const list = set || pickRand(cardFilter(cardTab), randCardsN(), c => !!(S.known[c] || memOf()[c]), lastRandCards);
   if (!list.length) return;
   lastRandCards = list.slice(); randCard = { list, res: {} };
   openCard(0, list, 'rand');
@@ -6297,19 +6302,20 @@ function randCardsDone() {
   ov.classList.add('on');
 }
 function cardFilter(t) {
-  if (t === 'unk') return E.ALL.filter(c => !S.known[c]);
+  if (t === 'unk') return E.ALL.filter(c => !S.known[c] && !memOf()[c]);
   return lvList(t, E.ALL.slice());
 }
 function cards() {
   if (cardLv !== S.level) { cardLv = S.level; cardTab = E.L ? 'n' : 'all'; }
   const tabs = lvTabs(cardFilter, 'unk', '아직 몰라요');
   const list = cardFilter(cardTab);
-  const rn = randCardsN(), tn = (tabs.find(x => x[0] === cardTab) || ['', '전체'])[1];
-  app.innerHTML = head('한자 카드', '카드를 누르면 크게 보고, 뒤집어서 뜻과 음을 확인해요') + starHint('카드를 뒤집어 10장 보면 별 1개 (하루 5개까지)') +
+  const due = memDue().length, rn = randCardsN(), tn = (tabs.find(x => x[0] === cardTab) || ['', '전체'])[1];
+  app.innerHTML = head('한자 카드', '[알아요]를 누른 한자는 다음 날부터 문제로 다시 만나요') + starHint('카드를 뒤집어 10장 보면 별 1개 (하루 5개까지)') +
     `${levelSeg(tabs, cardTab, 'tab')}
+     ${due ? randBar('memGo', `오늘 다시 만날 한자 ${due}자`, '맞히면 외움 칸이 하나 차요. 세 칸이 차면 외움이에요').replace('<div class="rand">', '<div class="rand memr">').replace(DICE, '<span class="mdots big"><i class="o"></i><i class="o"></i><i></i></span>') : ''}
      ${list.length ? randBar('randCards', `아무거나 ${Math.min(rn, list.length)}장`, list.length > rn ? `'${tn}' ${list.length}자 가운데 ${rn}장을 섞어서 보여 줘요` : list.length === 1 ? `'${tn}' 1자를 보여 줘요` : `'${tn}' ${list.length}자를 모두 섞어서 보여 줘요`) : ''}
-     ${list.length ? `<div class="cgrid">${list.map((c, i) => `<button class="ctile ${S.known[c] ? 'known' : ''}" data-card="${i}" aria-label="${H[c].hm}"><span class="hj">${c}</span><small>${H[c].hm}</small></button>`).join('')}</div>`
-       : `<div class="empty"><p>모든 한자를 다 외웠어요! 정말 대단해요.</p><button class="btn primary" data-tab="all">전체 카드 보기</button></div>`}` + tabbar('home');
+     ${list.length ? `<div class="cgrid">${list.map((c, i) => `<button class="ctile ${S.known[c] ? 'known' : ''}" data-card="${i}" aria-label="${H[c].hm}"><span class="hj">${c}</span><small>${H[c].hm}</small>${memDots(c)}</button>`).join('')}</div>`
+       : `<div class="empty"><p>${E.ALL.every(c => S.known[c]) ? '모든 한자를 다 외웠어요! 정말 대단해요.' : '새로 볼 한자가 없어요. 외우는 중인 한자는 며칠 뒤에 다시 만나요.'}</p><button class="btn primary" data-tab="all">전체 카드 보기</button></div>`}` + tabbar('home');
 }
 /* ---------- 낱말 카드 ---------- */
 // 낱말 고르는 칸: 낱말의 급수 = 들어 있는 한자 가운데 가장 높은 급수
@@ -6341,12 +6347,61 @@ function cardsBack() {
 }
 let cardBack = 'cards';
 const isWordCard = () => cardBack === 'words';
+/* 카드에 보여 주는 '만들어진 까닭'. 학자마다 설명이 많이 다르거나 분명하지 않은 글자(五六九南金白外入靑己 등)는 일부러 비워 둠 */
+const WHY = {
+  '一': "가로줄 하나로 '하나'를 나타낸 한자예요.", '四': "옛날에는 가로줄 네 개로 썼어요. 지금 모양은 나중에 바뀐 거예요.",
+  '七': "옛날에는 두 줄이 엇갈린 모양이었어요. 十과 헷갈리지 않게 끝을 구부렸어요.", '八': "양쪽으로 나뉜 모양이에요. 나중에 '여덟'을 뜻하게 됐어요.",
+  '十': "옛날에는 세로줄 하나로 썼어요. 나중에 가로줄이 생겼어요.",
+  '東': "양 끝을 묶은 자루 모양이에요. 소리가 비슷한 '동쪽'에 빌려 썼어요. 해가 나무에 걸린 모습이라는 옛 풀이도 있어요.",
+  '西': "새 둥지 모양이라고 해요. 소리가 비슷한 '서쪽'에 빌려 썼어요.", '北': "두 사람이 서로 등을 돌린 모양이에요. 나중에 '북쪽'을 뜻하게 됐어요.",
+  '父': "손에 도구를 든 모양이에요.", '母': "여자(女) 글자에 점 두 개를 더해, 아기에게 젖을 주는 어머니를 나타냈어요.",
+  '兄': "사람 위에 입(口)을 크게 그렸어요. 동생들에게 말해 주는 맏이예요.", '弟': "막대에 끈을 차례차례 감은 모양이에요. 차례에서 뒤인 '아우'를 뜻하게 됐어요.",
+  '江': "물을 뜻하는 氵에 소리를 알려 주는 工(공)을 더한 한자예요.", '內': "집 안으로 들어가는(入) 모습이에요.",
+  '年': "사람이 벼를 거두는 모습이에요. 벼를 한 번 거두면 한 해가 지나가요.", '小': "작은 점 세 개로 '작다'를 나타냈어요.",
+  '右': "오른손 모양에 입(口)을 더한 한자예요.", '左': "왼손 모양에 연장(工)을 더한 한자예요.", '中': "깃대 한가운데를 표시한 모양이에요.",
+  '出': "움푹한 곳에서 발이 밖으로 나오는 모양이에요.", '名': "어두운 저녁(夕)에는 보이지 않아서 입(口)으로 이름을 말해요.",
+  '百': "소리를 알려 주는 白(백) 위에 가로줄 하나를 그은 한자예요.", '生': "땅에서 새싹이 돋아나는 모양이에요.", '先': "사람 앞으로 발이 먼저 나아간 모양이에요.",
+  '姓': "여자(女)와 날 생(生)을 합친 한자예요. 生은 소리도 알려 줘요.", '地': "흙(土)을 넣어 땅을 나타낸 한자예요.",
+  '千': "사람(人) 모양에 가로줄 하나를 그어 '일천'을 나타냈어요.", '天': "사람(大)의 머리를 크게 그린 모양이에요. 머리 위 높은 '하늘'을 뜻하게 됐어요."
+};
+[...SHAPES, ...DESC_HI].forEach(([c, d]) => { WHY[c] = WHY[c] || d + '예요.'; });
+/* 옛 글자(갑골문) 그림이 있는 한자. old/u코드.webp */
+const OLD_HJ = '一七三上下中九二五人兄先入八六出北十千南口右名四土外大天女子小山川左己年心日月木東林母水火父牛犬玉生男白百目石羊耳西足門馬魚';
+function originRow(c) {
+  const f = (h, t) => `<figure><div class="ogp">${h}</div><figcaption>${t}</figcaption></figure>`;
+  const a = [PICS[c] ? f(picSVG(c), '그림') : '', OLD_HJ.includes(c) ? f(`<img src="old/u${c.codePointAt(0).toString(16)}.webp" alt="${c}의 옛 글자" onerror="this.closest('figure').remove()">`, '3천 년 전') : ''].join('');
+  return a && `<div class="ogr">${a}${f(`<span class="hj">${c}</span>`, '지금')}</div>`;
+}
+/* ---------- 외움 칸 ---------- */
+// S.mem[한자] = { n: 찬 칸 0~2, d: 다시 만날 날, r: 틀려서 한 번 더 볼 차례 }. 세 번 맞히면 S.known으로 옮김 (전에 외운 기록은 그대로)
+const MEM_GAP = [1, 3, 7];
+const memOf = () => S.mem || (S.mem = {});
+const memDay = n => { const d = new Date(); d.setDate(d.getDate() + n); return todayStr(d); };
+const memDue = () => E.ALL.filter(c => memOf()[c] && memOf()[c].d <= todayStr());
+function memMark(c, k) {
+  const m = memOf();
+  if (!k) { S.known[c] = false; delete m[c]; }
+  else if (!S.known[c] && !m[c]) m[c] = { n: 0, d: memDay(MEM_GAP[0]) };
+}
+function memAnswer(c, ok) {
+  const m = memOf(), o = m[c]; if (!o) return;
+  if (!ok) { o.r = 1; o.d = memDay(1); return; }
+  if (o.r) delete o.r; else o.n++;
+  if (o.n >= MEM_GAP.length) { S.known[c] = true; delete m[c]; } else o.d = memDay(MEM_GAP[o.n]);
+}
+const memDots = c => { const n = !S.known[c] && memOf()[c] ? memOf()[c].n : -1; return n < 0 ? '' : `<span class="mdots" role="img" aria-label="외움 칸 ${n} / 3">${[1, 2, 3].map(i => `<i class="${i <= n ? 'o' : ''}"></i>`).join('')}</span>`; };
+function startMem() {
+  const R = E.rng(Date.now() % 2147483647), list = E.shuffle(R, memDue()).slice(0, 10); if (!list.length) return cards();
+  const qs = list.map(c => { const q = memOf()[c].n % 2 ? E._g.gChar(R, c) : E._g.gHun(R, c); q.sec = E.SEC[q.type]; return q; });
+  sess = { mode: 'prac', kind: 'mem', title: '오늘 다시 만날 한자', qs, ans: Array(qs.length).fill(null), idx: 0 };
+  startQuiz();
+}
 const cardSay = () => { const c = cardList[cardIdx]; return isWordCard() ? E.W[c].r : H[c].hm.replace('(뫼)', ''); };
 function cardFaces(c) {
   if (!isWordCard()) {
-    const o = H[c], ex = E.examples(c, 3);
+    const o = H[c], ex = E.examples(c, 2);
     return `<div class="face front"><div class="wbox big"><span class="hj">${c}</span></div><div class="hint">눌러서 뜻과 음 보기</div></div>
-      <div class="face back"><div class="wbox sm"><span class="hj">${c}</span></div><div class="b-hm">${esc(o.hm)}</div><div class="b-meta">${E.lvName(c)} 한자 · 총 ${o.st}획</div>
+      <div class="face back hasog">${originRow(c) || `<div class="wbox sm"><span class="hj">${c}</span></div>`}<div class="b-hm">${esc(o.hm)}</div><div class="b-meta">${E.lvName(c)} 한자 · 총 ${o.st}획 ${memDots(c)}</div>${WHY[c] ? `<div class="b-why">${esc(WHY[c])}</div>` : ''}
         ${ex.length ? `<div class="b-ex">${ex.map(w => `<div><span class="hj">${w.w}</span>${w.r} — ${esc(w.m)}</div>`).join('')}</div>` : ''}</div>`;
   }
   const o = E.W[c], cs = [...c];
@@ -6395,7 +6450,7 @@ function cardSeen(c) {
 }
 function markCard(k) {
   const c = cardList[cardIdx];
-  if (isWordCard()) (S.kw = S.kw || {})[c] = k; else S.known[c] = k;
+  if (isWordCard()) (S.kw = S.kw || {})[c] = k; else memMark(c, k);
   save(); if (k) SND.tap();
   if (cardBack === 'rand' && randCard) randCard.res[c] = k;
   if (cardIdx < cardList.length - 1) moveCard(1);
@@ -6767,7 +6822,7 @@ function otherName() {
 /* 처음 실행·사람 추가(이름과 캐릭터). 이름 바꾸기는 부모님 설정의 '사람'에서 */
 let pickChar=0;
 // 이름도 기록도 없는 새 기기일 때만. 이름 없이 쓰던 예전 기록은 그대로 이어짐
-const needSetup=()=>R.profiles.length===1&&!S.name&&!S.stars&&!S.stamps.length&&!S.hist.length&&!S.cur&&!Object.keys({...S.known,...S.traced,...S.cs,...S.badges}).length;
+const needSetup=()=>R.profiles.length===1&&!S.name&&!S.stars&&!S.stamps.length&&!S.hist.length&&!S.cur&&!Object.keys({...S.known,...S.mem,...S.traced,...S.cs,...S.badges}).length;
 let peSt={name:'',step:1,lv:1}; // 처음 화면에서 고르는 중인 것
 function profileEdit(){view='pedit';pickChar=0;peSt={name:needSetup()?otherName():'',step:1,lv:1};peDraw()}
 const ST_GUIDE=[null, ["숫자, 요일, 가족", "30자", "한자를 처음 배우면", "하나, 둘, 셋과 요일, 가족처럼 가장 쉬운 한자 30자를 배워요.", "日날 일|月달 월|水물 수"], ["산과 강, 위와 아래", "50자", "8급 한자를 알면", "8급 30자에 새 한자 20자를 더해요.", "山메 산|口입 구|大큰 대"], ["동물과 자연", "70자", "7급 한자를 알면", "새 한자 20자를 더하고, 낱말을 읽고 쓰는 문제도 풀어요.", "馬말 마|耳귀 이|天하늘 천"], ["글과 힘", "100자", "6급 한자를 알면", "새 한자 30자를 더해요. 뜻이 비슷하거나 반대인 말도 배워요.", "車수레 거|力힘 력|文글월 문"], ["생활 한자", "250자", "준5급을 다 알면", "새 한자가 150자나 돼요. 천천히 오래 공부해요.", "歌노래 가|家집 가|高높을 고"], ["교과서 한자", "400자", "5급을 다 알면", "새 한자 150자를 더하고, 네 글자 말도 배워요.", "加더할 가|角뿔 각|感느낄 감"], ["넓은 한자", "600자", "준4급을 다 알면", "새 한자 200자를 더해요.", "價값 가|改고칠 개|建세울 건"], ["깊은 한자", "800자", "4급을 다 알면", "새 한자 200자를 더해요. 어른에게도 어려운 한자가 나와요.", "街거리 가|看볼 간|講익힐 강"], ["가장 어려운 한자", "1,000자", "준3급을 다 알면", "모두 1,000자예요. 이 앱에서 가장 어려운 급수예요.", "敢감히 감|鏡거울 경|驚놀랄 경"]];
@@ -6881,7 +6936,7 @@ function checkProfile(st) {
   const obj = v => v == null || (typeof v === 'object' && !Array.isArray(v));
   const arr = v => v == null || Array.isArray(v);
   return num(st.stars) && (st.bank == null || num(st.bank)) && arr(st.stamps) && arr(st.hist) && arr(st.doneIds)
-    && obj(st.known) && obj(st.kw) && obj(st.wrong) && obj(st.traced) && obj(st.set) && obj(st.best) && obj(st.cur) && obj(st.badges) && obj(st.bc) && obj(st.days)
+    && obj(st.known) && obj(st.mem) && obj(st.kw) && obj(st.wrong) && obj(st.traced) && obj(st.set) && obj(st.best) && obj(st.cur) && obj(st.badges) && obj(st.bc) && obj(st.days)
     && (st.level == null || LEVELS.some(l => l.k === st.level))
     && (st.stamps || []).every(x => x && typeof x === 'object') && (st.hist || []).every(x => x && typeof x === 'object' && typeof x.score === 'number');
 }
@@ -6992,7 +7047,7 @@ function prefPageHTML(nm){
  prow("한자 카드 '아무거나' 장수",num('rc',RAND_CARDS,randCardsN(),'장'))+prow("따라 쓰기 '아무거나' 글자 수",num('rt',RAND_TRACE,randTraceN(),'자')),
  prow('버전',`<b>${APP_VERSION} · 제작 KKAKVIBE</b>`)+prow('화면 크기',`<b>${innerWidth} × ${innerHeight}</b>`)+prow('기록이 있는 곳','','이 기기 안에만 저장돼요')+
  `<details class="pinfo" open><summary>대한검정회 ${lv.name} 시험 안내</summary><dl class="info"><dt>선정 한자</dt><dd>${comp}</dd><dt>문항</dt><dd>${lv.q}문항, 모두 4지 선다형</dd><dt>시간</dt><dd>40분</dd><dt>합격</dt><dd>문항당 ${lv.pt}점, 70점 이상 (${lv.need}문항 이상)</dd></dl><p class="note">현장시험 기준이에요. 온라인 시험은 시간이 달라요. 시험 날짜와 접수는 대한검정회 누리집(www.hanja.ne.kr)에서 확인해 주세요.</p></details>
- <details class="pinfo"><summary>문제와 자료 출처</summary><p class="note">문제는 대한검정회 기출문제의 출제 유형·문항 구성과 공식 선정한자 1,000자를 바탕으로 새로 만든 연습 문제예요. 기출문제 원문은 저작권이 있어 싣지 않았어요. 실제 기출문제는 대한검정회 누리집 자료실에서 볼 수 있어요.</p><p class="note">낱말 뜻과 예문은 아이 눈높이에 맞춰 새로 쓴 것이라 사전 풀이와 조금 다를 수 있어요.</p><p class="note">총획은 우리나라 자전처럼 艹(초두머리)·辶(책받침)을 4획, 阝을 3획으로 세요. 따라 쓰기의 획순은 공개 획순 자료(Make Me a Hanzi · Hanzi Writer, Arphic Public License · MIT)를 썼고, 右·有·布·希는 우리나라 획순에 맞춰 고쳤어요. 우리나라 글자꼴과 다른 ${NO_TRACE.length}자는 따라 쓰기에서 뺐어요.</p></details>`];
+ <details class="pinfo"><summary>문제와 자료 출처</summary><p class="note">문제는 대한검정회 기출문제의 출제 유형·문항 구성과 공식 선정한자 1,000자를 바탕으로 새로 만든 연습 문제예요. 기출문제 원문은 저작권이 있어 싣지 않았어요. 실제 기출문제는 대한검정회 누리집 자료실에서 볼 수 있어요.</p><p class="note">옛 글자(갑골문) 그림은 위키미디어 공용의 저작권이 풀린 자료예요. 만들어진 까닭은 한자 어원 사전(Dong Chinese) 등을 참고해 쉽게 풀어 썼고, 설명이 분명하지 않은 글자는 비워 뒀어요.</p><p class="note">낱말 뜻과 예문은 아이 눈높이에 맞춰 새로 쓴 것이라 사전 풀이와 조금 다를 수 있어요.</p><p class="note">총획은 우리나라 자전처럼 艹(초두머리)·辶(책받침)을 4획, 阝을 3획으로 세요. 따라 쓰기의 획순은 공개 획순 자료(Make Me a Hanzi · Hanzi Writer, Arphic Public License · MIT)를 썼고, 右·有·布·希는 우리나라 획순에 맞춰 고쳤어요. 우리나라 글자꼴과 다른 ${NO_TRACE.length}자는 따라 쓰기에서 뺐어요.</p></details>`];
  return `<div class="prefs"><aside>${PREFS.map((x,i)=>`<button data-hx="pref" data-i="${i}" aria-pressed="${prefPage===i}"><small>0${i+1}</small>${x}</button>`).join('')}</aside><section>${pages.map((x,i)=>`<div class="r-box ${i===prefPage?'chosen':''}" data-group="${i}"><h3>${PREFS[i]}</h3>${x}</div>`).join('')}</section></div>`;
 }
 function tlSection(){
@@ -7108,6 +7163,7 @@ function onTap(e) {if(e.target.closest('[data-hx]'))return;
     case 'tlMore': return gate('', moreBox, '더 하려면 부모님 확인이 필요해요.');
     case 'tlOff': return offApp();
     case 'weakGo': return startWeak();
+    case 'memGo': return startMem();
     case 'install': if (installEvt) { installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; parent(); }); } return;
     case 'say': return speak(sayOf(sess.qs[sess.idx]));
     case 'prev': clearTimeout(sess.auto); if (sess.idx > 0) { sess.idx--; persistCur(); renderQ(); } return;
@@ -7121,7 +7177,7 @@ function onTap(e) {if(e.target.closest('[data-hx]'))return;
     }
     case 'quit':
       if (sess.mode === 'exam') return confirmBox('잠깐 쉴까요?', '고른 답은 저장돼요. 처음 화면에서 \'이어서 풀기\'를 누르면 계속 풀 수 있어요.', () => { persistCur(); go('home'); }, '쉬었다 하기', '계속 풀기');
-      return confirmBox('이번 판을 그만할까?', '모은 별과 도장은 그대로야.', () => go(sess.kind === 'weak' ? 'wrongNote' : 'practiceList'), '그만하기', '계속 풀기');
+      return confirmBox('이번 판을 그만할까?', '모은 별과 도장은 그대로야.', () => go(sess.kind === 'weak' ? 'wrongNote' : sess.kind === 'mem' ? 'cards' : 'practiceList'), '그만하기', '계속 풀기');
     case 'again': return startPractice(sess.kind);
     case 'retryLast': return startWrong(sess.lastWrong);
     case 'wrongGo': return startWrong(Object.values(S.wrong));
