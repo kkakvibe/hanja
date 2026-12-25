@@ -1372,7 +1372,7 @@ const DICTX = {"暇":["가","겨를 가"],"架":["가","시렁 가"],"賈":["가
 </script>
 <script>
 "use strict";
-const APP_VERSION = 'v26.12.24.15.10';
+const APP_VERSION = 'v26.12.25.11.45';
 /* ===== 그림 문제(8급·7급) 그림: 이 앱에서 새로 그린 것. 한자 → [그림 설명, SVG 안쪽] ===== */
 const PICS = (() => {
   const K = 'stroke="#2b2620" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
@@ -1794,12 +1794,6 @@ const MANNERS = [
   ['친구가 넘어졌을 때의 바른 행동은?',['웃으며 놀린다.','괜찮은지 묻고 일으켜 준다.','못 본 척 지나간다.','다른 친구를 불러 구경한다.'],1,'다친 데는 없는지 묻고 도와줘요.'],
   ['친구에게 물건을 빌려 쓴 뒤의 바른 행동은?',['돌려주지 않는다.','"고마워." 하고 돌려준다.','망가뜨리고 모른 척한다.','다른 친구에게 줘 버린다.'],1,'고맙다고 말하고 제때 돌려줘요.'],
   ['할머니께 바르게 말한 것은?',['"할머니, 밥 먹어."','"할머니, 진지 잡수세요."','"할머니, 밥 먹었어?"','"할머니, 빨리 와."'],1,'웃어른께는 "진지 잡수세요."처럼 높임말을 써요.']
-];
-
-/* 다음 시험 일정 (대한검정회 2027년도 시행일정) */
-const EXAMS = [
-  ['제114회','2027-02-27','2027.01.04~01.15'],['제115회','2027-05-22','03.29~04.09'],
-  ['제116회','2027-08-28','07.05~07.16'],['제117회','2027-11-27','10.04~10.15']
 ];
 
 /* ===== 대한검정회 준5급~3급 신출한자 (각 급수 「신출한자 표제훈음」 기준) =====
@@ -5221,7 +5215,7 @@ const HWFIND = (() => {
   return { find, prepare: templates };
 })();
 /* ===== 화면 ===== */
-const DATA = { CHARS, ALT_READ, LOOKALIKE, WORDS, ANTONYM_CHARS, ANTONYM_WORDS, SHAPES, SHAPE_EXTRA_CONFLICT, NATIVE, IDIOMS, MANNERS, EXAMS,
+const DATA = { CHARS, ALT_READ, LOOKALIKE, WORDS, ANTONYM_CHARS, ANTONYM_WORDS, SHAPES, SHAPE_EXTRA_CONFLICT, NATIVE, IDIOMS, MANNERS,
   HI_CHARS, NO_TRACE, ST_OK, WORDS_HI, LOOK_GROUPS, ANT_CHARS_HI, SYN_CHARS, SYN_WORDS, ANT_WORDS_HI, IDIOMS_HI, DESC_HI, NATIVE_HI, ALT_EUM };
 /* 급수마다 문제 엔진을 따로 만들어 둠 (처음 쓸 때 한 번만) */
 const ENG = {};
@@ -6997,7 +6991,7 @@ function prefPageHTML(nm){
  prow('모의고사 40분 시간 재기',onoff('timer'),'화면을 끄거나 쉬는 동안에는 시계가 멈춰요')+prow('답을 고르면 바로 다음 문제로',onoff('auto'),'잘못 누르는 일이 잦다면 꺼 주세요')+
  prow("한자 카드 '아무거나' 장수",num('rc',RAND_CARDS,randCardsN(),'장'))+prow("따라 쓰기 '아무거나' 글자 수",num('rt',RAND_TRACE,randTraceN(),'자')),
  prow('버전',`<b>${APP_VERSION} · 제작 KKAKVIBE</b>`)+prow('화면 크기',`<b>${innerWidth} × ${innerHeight}</b>`)+prow('기록이 있는 곳','','이 기기 안에만 저장돼요')+
- `<details class="pinfo" open><summary>대한검정회 ${lv.name} 시험 안내</summary><dl class="info"><dt>선정 한자</dt><dd>${comp}</dd><dt>문항</dt><dd>${lv.q}문항, 모두 4지 선다형</dd><dt>시간</dt><dd>40분 (오후 2시 시작, 1시 40분까지 입실)</dd><dt>합격</dt><dd>문항당 ${lv.pt}점, 70점 이상 (${lv.need}문항 이상)</dd>${EXAMS.map(([a,d,r])=>`<dt>${a}</dt><dd>${d.replace(/-/g,'.')} 현장시험 · 접수 ${r}</dd>`).join('')}</dl><p class="note">대한검정회 2027년도 시험 안내 기준이에요. 온라인 시험은 시간이 다를 수 있어요. 접수 전에 누리집(www.hanja.ne.kr)에서 한 번 더 확인해 주세요.</p></details>
+ `<details class="pinfo" open><summary>대한검정회 ${lv.name} 시험 안내</summary><dl class="info"><dt>선정 한자</dt><dd>${comp}</dd><dt>문항</dt><dd>${lv.q}문항, 모두 4지 선다형</dd><dt>시간</dt><dd>40분</dd><dt>합격</dt><dd>문항당 ${lv.pt}점, 70점 이상 (${lv.need}문항 이상)</dd></dl><p class="note">현장시험 기준이에요. 온라인 시험은 시간이 달라요. 시험 날짜와 접수는 대한검정회 누리집(www.hanja.ne.kr)에서 확인해 주세요.</p></details>
  <details class="pinfo"><summary>문제와 자료 출처</summary><p class="note">문제는 대한검정회 기출문제의 출제 유형·문항 구성과 공식 선정한자 1,000자를 바탕으로 새로 만든 연습 문제예요. 기출문제 원문은 저작권이 있어 싣지 않았어요. 실제 기출문제는 대한검정회 누리집 자료실에서 볼 수 있어요.</p><p class="note">낱말 뜻과 예문은 아이 눈높이에 맞춰 새로 쓴 것이라 사전 풀이와 조금 다를 수 있어요.</p><p class="note">총획은 우리나라 자전처럼 艹(초두머리)·辶(책받침)을 4획, 阝을 3획으로 세요. 따라 쓰기의 획순은 공개 획순 자료(Make Me a Hanzi · Hanzi Writer, Arphic Public License · MIT)를 썼고, 右·有·布·希는 우리나라 획순에 맞춰 고쳤어요. 우리나라 글자꼴과 다른 ${NO_TRACE.length}자는 따라 쓰기에서 뺐어요.</p></details>`];
  return `<div class="prefs"><aside>${PREFS.map((x,i)=>`<button data-hx="pref" data-i="${i}" aria-pressed="${prefPage===i}"><small>0${i+1}</small>${x}</button>`).join('')}</aside><section>${pages.map((x,i)=>`<div class="r-box ${i===prefPage?'chosen':''}" data-group="${i}"><h3>${PREFS[i]}</h3>${x}</div>`).join('')}</section></div>`;
 }

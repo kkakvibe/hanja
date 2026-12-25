@@ -2,7 +2,7 @@
 // 처음 열 때 파일을 기기에 저장해 두고, 다음부터는 저장해 둔 것으로 바로 엶.
 // 새 버전은 이 파일(sw.js)이 바뀌면 통째로 받아 두고, 화면의 '새 버전이 있어요 [바꾸기]'를 누르거나 앱을 완전히 닫았다 열 때 바뀜.
 // 그래서 index.html·friends만 올리고 sw.js를 빼면 새 버전으로 바뀌지 않음.
-const V = 'hanja-app-v26.12.24.15.10';
+const V = 'hanja-app-v26.12.25.11.45';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-48.png'];
 // 캐릭터 그림: 몇 장이 빠져 있어도 앱은 열리도록 따로 저장함
 const PICS = ['./snd/start.wav'].concat('tiger rabbit bear cat dog mouse ox dragon snake horse sheep monkey chicken pig frog dino penguin turtle'.split(' ').flatMap(f => [1, 2, 3, 4, 5].map(n => `./friends/${f}-${n}.webp`)));
