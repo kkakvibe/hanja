@@ -1348,6 +1348,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 /*fy>*/#app{word-break:keep-all;overflow-wrap:break-word}#toast,.toast,.ctoast{word-break:keep-all;overflow-wrap:break-word}@media(max-width:480px){.qbar .qtitle{display:none}.qbar{justify-content:space-between}}/*<fy*/
 /*fz>*/@media(min-width:600px) and (min-height:600px){html body #app header.hometop .playerName{min-height:44px}html body #app header.hometop :is(.orientbtn,.lvpill) small{font-size:12.5px!important}}/*<fz*/
 /*ga>*/@media(orientation:portrait) and (min-width:600px){.qbody{gap:26px}.qbody .qinst{font-size:30px}.qbody .opt{min-height:clamp(150px,19vh,250px)!important}.qbody .o-long .opt{min-height:clamp(110px,12vh,150px)!important}}@media(orientation:landscape) and (min-height:600px){.qbody .opt{min-height:clamp(120px,23vh,190px)!important}.qbody .o-long .opt{min-height:clamp(84px,13vh,110px)!important}}/*<ga*/
+/*gb>*/@media(orientation:landscape) and (max-height:500px){ body.res-on #app .resultPlus:has(>:is(.award-strip,.nzgf)):has(>.nzwl){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start}body.res-on #app .resultPlus:has(>:is(.award-strip,.nzgf))>*{grid-column:1/-1}body.res-on #app .resultPlus:has(>:is(.award-strip,.nzgf))>:is(.nzwl,.award-strip,.nzgf:not([open])){grid-column:auto!important;min-width:0;align-self:stretch;overflow:hidden}body.res-on #app:not(.resbk) .resultPlus{width:min(780px,95vw)!important}body.res-on #app .rpW{gap:6px}body.res-on #app .rpW button{min-height:40px;padding:3px 9px;font-size:15px}body.res-on #app .rpW button .th{width:28px;height:28px}body.res-on #app .rpCoach{padding:7px 10px;gap:5px}body.res-on #app .rpCoach small{display:none}body.res-on #app:not(.resbk) .rpActions button,body.res-on #app:not(.resbk) .rpActions .rpBack{min-height:46px}.qbody:not(.nostem){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important;gap:12px;align-items:center}.qbody .qleft{padding:10px 14px;gap:6px}.qbody .qleft .qsec{display:none}.qbody .qleft .qinst{font-size:19px;line-height:1.35}.qbody .wbox.stem-hanja{width:136px!important;height:136px!important}.qbody .wbox.stem-hanja>.hj{font-size:104px!important}.qbody .stem-pic,.qbody .stem-pic>*{max-height:130px;max-width:130px}.qbody .qopts{gap:9px}.qbody .opt{min-height:78px!important;padding-top:6px;padding-bottom:9px}.qbody .o-long .opt{min-height:50px!important;font-size:17px}.qbody .o-hanja .hj{font-size:50px}.qbody .o-hanja .otxt{line-height:1.05;font-size:50px}.quiz .progress{margin-bottom:6px}.quiz .qnav .btn{min-height:46px;height:46px}.quiz .qnav{margin-top:6px;padding-top:0;padding-bottom:4px}}/*<gb*/
 </style></head>
 <body>
 <div id="app"></div>
@@ -1400,7 +1401,7 @@ const DICTX = {"暇":["가","겨를 가"],"架":["가","시렁 가"],"賈":["가
 </script>
 <script>
 "use strict";
-const APP_VERSION = 'v26.12.30.19.13';
+const APP_VERSION = 'v26.12.30.19.30';
 /* ===== 그림 문제(8급·7급) 그림: 이 앱에서 새로 그린 것. 한자 → [그림 설명, SVG 안쪽] ===== */
 const PICS = (() => {
   const K = 'stroke="#2b2620" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
