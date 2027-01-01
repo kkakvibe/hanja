@@ -29,6 +29,7 @@
 - **획순:** Make Me a Hanzi, hanzi-writer-data(Arphic Public License). 右·有·布·希는 우리나라 획순에 맞춰 순서를 바꿨어요. 사용 조건은 `licenses/ARPHICPL.TXT`에 있어요.
 - **획순 보여 주기:** Hanzi Writer(MIT). 사용 조건은 `licenses/HANZI-WRITER-LICENSE.txt`에 있어요.
 - **급수 밖 한자의 뜻과 음:** libhangul의 한자 자료(BSD, © Choe Hwanjin)에서 뽑은 참고용이에요. 사용 조건은 `licenses/LIBHANGUL-HANJA-LICENSE.txt`에 있어요.
+- **이름에 쓰는 한자(인명용 한자):** 대한민국 법원 전자가족관계등록시스템의 인명용 한자 조회 자료를 참고해 글자와 음을 채웠어요. 뜻이 확인되지 않은 글자는 '이름에 쓰는 글자'로 적었어요.
 
 이 앱은 대한검정회의 공식 앱이 아니에요.
 
