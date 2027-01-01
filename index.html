@@ -1401,7 +1401,7 @@ const DICTX = {"暇":["가","겨를 가"],"架":["가","시렁 가"],"賈":["가
 </script>
 <script>
 "use strict";
-const APP_VERSION = 'v27.01.02.01.29';
+const APP_VERSION = 'v27.01.02.01.35';
 /* ===== 그림 문제(8급·7급) 그림: 이 앱에서 새로 그린 것. 한자 → [그림 설명, SVG 안쪽] ===== */
 const PICS = (() => {
   const K = 'stroke="#2b2620" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
@@ -6126,6 +6126,21 @@ function drawMarks() {
   });
 }
 window.addEventListener('resize', drawMarks);
+// '참 잘했어요' 도장이 문제 글을 가리지 않는 자리와 크기를 고름
+function placeSeal() {
+  const el = document.querySelector('.pop-seal'); if (!el) return;
+  const box = el.parentNode, B = box.getBoundingClientRect(), rects = [], w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) if (n.textContent.trim() && !el.contains(n)) { const g = document.createRange(); g.selectNodeContents(n); rects.push(...g.getClientRects()); }
+  const W = box.clientWidth, H = box.clientHeight, X = B.left + box.clientLeft, Y = B.top + box.clientTop;
+  const hit = (x, y, d) => Math.max(0, ...rects.map(r => d / 2 - Math.hypot(x - Math.max(r.left, Math.min(x, r.right)), y - Math.max(r.top, Math.min(y, r.bottom)))));
+  let best = null;
+  for (const d of [88, 72, 60, 50]) for (const m of [16, 6]) for (const v of ['bottom', 'top']) for (const h of ['right', 'left']) {
+    const o = hit(h === 'right' ? X + W - m - d / 2 : X + m + d / 2, v === 'bottom' ? Y + H - m - d / 2 : Y + m + d / 2, d);
+    if (!best || o < best.o - .5) best = { o, d, m, v, h };
+  }
+  const q = el.firstElementChild; q.style.setProperty('--s', best.d + 'px'); q.style.fontSize = best.d * .182 + 'px'; if (best.d < 88) { q.style.padding = '0'; q.style.borderWidth = '3px'; }
+  el.style.cssText = `left:auto;right:auto;top:auto;bottom:auto;${best.h}:${best.m}px;${best.v}:${best.m}px;transform-origin:${best.h} ${best.v}`;
+}
 function renderQ() {
   const s = sess, q = s.qs[s.idx], exam = s.mode === 'exam';
   const chosen = s.ans[s.idx], graded = !exam && chosen != null, ok = graded && chosen === q.ans;
@@ -6160,7 +6175,7 @@ function renderQ() {
     </section>
     ${bottom}
   </div>`;
-  drawMarks();
+  drawMarks(); placeSeal();
   if (graded) { const b = document.getElementById('nextBtn'); if (b) { focusQuiet(b); b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }
   else if (S.set.speak && !exam) speak(sayOf(q));
 }
